@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortune cookie</title>
+<meta name="description" content="Crack open a fortune cookie, keep the fortunes you get, share them with friends and open cookies together in group sessions.">
+<meta name="theme-color" content="#7c0a14">
+<meta name="claude:search" content="A fortune cookie website on a lacquer-red page with paper lanterns: tap a textured cookie on a plate and it cracks open to reveal a paper fortune with lucky numbers and a Learn Chinese word on the back. It keeps a history of your fortunes with favorites and streaks, and has tabs for friends, group cookie-opening sessions and suggesting new fortunes. Also known as a fortune generator or virtual fortune cookie.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 6 6 8 4 26c-2 14 12 24 27 22-3-8-2-24 1-34Zm0 0c8-8 26-6 28 12 2 14-12 24-27 22 3-8 2-24-1-34Z' fill='%23eaa94c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap&text=你好谢朋友幸运快乐月亮茶猫书梦想勇气家时间水山星微笑饺子学习明天" rel="stylesheet">
+<style>
+:root{--red:#b3121f;--ink:#fff6ec;--soft:#ffd9cf;--gold:#f5b62e;--card:#fffaf3;--cink:#2a1712;--line:#ecd9c6;--field:#fff;--bar:rgba(60,3,8,.62);--paper:#fffdf6}
+@media (prefers-color-scheme:dark){:root{--card:#3a1216;--cink:#fbeee2;--line:#5a2228;--field:#2a0d10;--soft:#e9b9b0;--bar:rgba(18,3,5,.72)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;
+  background:radial-gradient(circle at 1px 1px,rgba(255,220,180,.07) 1px,transparent 1.6px) 0 0/22px 22px,radial-gradient(120% 80% at 50% 22%,#d11d2f 0%,#a30f1c 45%,#5e0610 100%) fixed;background-color:#7c0a14}
+@media (prefers-color-scheme:dark){body{background:radial-gradient(circle at 1px 1px,rgba(255,200,160,.05) 1px,transparent 1.6px) 0 0/22px 22px,radial-gradient(120% 80% at 50% 22%,#52121a 0%,#2c080d 50%,#120305 100%) fixed;background-color:#1c0508}}
+main{flex:1;position:relative;z-index:1}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 20px;font-weight:700;background:none}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#bokeh{position:absolute;inset:0;width:100%;height:100%}
+.hang{position:absolute;left:0;right:0;top:var(--hh,68px);height:80px}
+.hang svg{position:absolute;inset:0;width:100%;height:80px}
+.hang path{fill:none;stroke:#2c0503;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.lantern{position:absolute;left:var(--x);top:var(--y);width:var(--w);margin-left:calc(var(--w) / -2);transform-origin:50% 0;animation:sway var(--d) ease-in-out infinite alternate}
+.lantern::before{content:"";display:block;width:2px;height:16px;margin:0 auto;background:#2c0503}
+.lantern i{display:block;margin:0 auto}
+.lantern .cap{width:48%;height:7px;border-radius:2px;background:linear-gradient(#f9d466,#a8731a)}
+.lantern .body{height:calc(var(--w) * 1.05);border-radius:48%/50%;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,#ffe08e 0,#ff8a44 26%,#d9172c 60%,#6e0611 100%);box-shadow:0 0 calc(var(--w) * .8) calc(var(--w) * .18) rgba(255,110,50,.33)}
+.lantern .body::after{content:"";position:absolute;inset:0 6%;border-radius:50%;border-left:2px solid rgba(90,0,10,.32);border-right:2px solid rgba(90,0,10,.32);box-shadow:inset calc(var(--w) * .16) 0 0 -1px rgba(90,0,10,.0)}
+.lantern .body::before{content:"";position:absolute;inset:0 30%;border-left:2px solid rgba(90,0,10,.28);border-right:2px solid rgba(90,0,10,.28);border-radius:50%}
+.lantern .tassel{width:3px;height:calc(var(--w) * .55);background:linear-gradient(#f5b62e,#c8102e);border-radius:2px}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@media (max-width:1240px){.lantern.in{display:none}}
+</style>
+<div id="bg" aria-hidden="true">
+  <canvas id="bokeh"></canvas>
+  <div class="hang">
+    <svg viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="M0 8Q160 60 330 20"/><path d="M670 20Q840 60 1000 8"/></svg>
+    <div class="lantern" style="--x:7%;--y:22px;--w:58px;--d:3.6s"><i class="cap"></i><i class="body"></i><i class="cap"></i><i class="tassel"></i></div>
+    <div class="lantern in" style="--x:15%;--y:34px;--w:42px;--d:4.4s"><i class="cap"></i><i class="body"></i><i class="cap"></i><i class="tassel"></i></div>
+    <div class="lantern in" style="--x:85%;--y:34px;--w:44px;--d:4.1s"><i class="cap"></i><i class="body"></i><i class="cap"></i><i class="tassel"></i></div>
+    <div class="lantern" style="--x:93%;--y:22px;--w:60px;--d:3.2s"><i class="cap"></i><i class="body"></i><i class="cap"></i><i class="tassel"></i></div>
+  </div>
+</div>
+
+<svg id="sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d07c"/><stop offset=".45" stop-color="#ecab4e"/><stop offset="1" stop-color="#c27826"/></linearGradient>
+    <radialGradient id="gLobe" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff2cc" stop-opacity=".8"/><stop offset="1" stop-color="#fff2cc" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gPocket" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#3f1d05"/><stop offset=".65" stop-color="#77400f"/><stop offset="1" stop-color="#b06a22"/></radialGradient>
+    <radialGradient id="gToast" cx=".5" cy=".45" r=".62"><stop offset=".7" stop-color="#8a4a12" stop-opacity="0"/><stop offset="1" stop-color="#7d400e" stop-opacity=".6"/></radialGradient>
+    <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4ded5"/></linearGradient>
+    <radialGradient id="gWell" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#f7f3ee"/><stop offset="1" stop-color="#dcd4c8"/></radialGradient>
+    <filter id="tex" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="1.5" diffuseConstant="1.18" lighting-color="#ffffff" result="lit"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="lit" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="m"/>
+      <feComposite in="m" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="clipBody"><path d="M200 80C178 58 132 44 90 50C52 58 26 92 24 130C22 160 34 186 54 196C74 206 98 200 118 188C146 172 176 170 200 198C224 170 254 172 282 188C302 200 326 206 346 196C366 186 378 160 376 130C374 92 348 58 310 50C268 44 222 58 200 80Z"/></clipPath>
+    <clipPath id="clipL"><polygon points="-40,-40 200,-40 200,40 200,80 196,100 205,118 194,138 205,158 197,178 201,196 200,214 201,300 -40,300"/></clipPath>
+    <clipPath id="clipR"><polygon points="440,-40 200,-40 200,40 200,80 196,100 205,118 194,138 205,158 197,178 201,196 200,214 201,300 440,300"/></clipPath>
+    <g id="cookieArt">
+      <g filter="url(#tex)">
+        <path d="M200 80C178 58 132 44 90 50C52 58 26 92 24 130C22 160 34 186 54 196C74 206 98 200 118 188C146 172 176 170 200 198C224 170 254 172 282 188C302 200 326 206 346 196C366 186 378 160 376 130C374 92 348 58 310 50C268 44 222 58 200 80Z" fill="url(#gBody)"/>
+        <g clip-path="url(#clipBody)">
+          <path d="M200 80C178 58 132 44 90 50C52 58 26 92 24 130C22 160 34 186 54 196C74 206 98 200 118 188C146 172 176 170 200 198C224 170 254 172 282 188C302 200 326 206 346 196C366 186 378 160 376 130C374 92 348 58 310 50C268 44 222 58 200 80Z" fill="url(#gToast)"/>
+          <ellipse cx="104" cy="100" rx="74" ry="40" fill="url(#gLobe)" transform="rotate(-14 104 100)"/>
+          <ellipse cx="296" cy="100" rx="74" ry="40" fill="url(#gLobe)" transform="rotate(14 296 100)"/>
+          <ellipse cx="88" cy="168" rx="46" ry="20" fill="#9a5514" opacity=".22" filter="url(#soft)" transform="rotate(16 88 168)"/>
+          <ellipse cx="312" cy="168" rx="46" ry="20" fill="#9a5514" opacity=".22" filter="url(#soft)" transform="rotate(-16 312 168)"/>
+          <path d="M200 80C178 58 132 44 90 50C52 58 26 92 24 130C22 160 34 186 54 196C74 206 98 200 118 188C146 172 176 170 200 198C224 170 254 172 282 188C302 200 326 206 346 196C366 186 378 160 376 130C374 92 348 58 310 50C268 44 222 58 200 80Z" fill="none" stroke="#9a5514" stroke-width="14" opacity=".32" filter="url(#soft)"/>
+          <path d="M198 190C170 152 120 128 58 126" fill="none" stroke="#94500f" stroke-width="9" opacity=".42" filter="url(#soft)"/>
+          <path d="M202 190C230 152 280 128 342 126" fill="none" stroke="#94500f" stroke-width="9" opacity=".42" filter="url(#soft)"/>
+          <path d="M193 180C166 145 118 121 62 117" fill="none" stroke="#ffe6ad" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+          <path d="M207 180C234 145 282 121 338 117" fill="none" stroke="#ffe6ad" stroke-width="3" stroke-linecap="round" opacity=".48"/>
+          <ellipse cx="200" cy="186" rx="18" ry="11" fill="#f6c870" opacity=".55"/>
+          <path d="M200 80C180 98 178 132 199 158C220 132 218 98 200 80Z" fill="url(#gPocket)"/>
+          <path d="M197 88C185 104 184 130 197 152" fill="none" stroke="#f6c66c" stroke-width="2.2" opacity=".6"/>
+          <g id="specks" fill="#8a4810"></g>
+        </g>
+        <path d="M190 76C168 56 128 48 92 54" fill="none" stroke="#fff4d2" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+        <path d="M210 76C232 56 272 48 308 54" fill="none" stroke="#fff4d2" stroke-width="3.5" stroke-linecap="round" opacity=".5"/>
+      </g>
+    </g>
+    <g id="plateArt">
+      <ellipse cx="200" cy="66" rx="194" ry="38" fill="#000" opacity=".3" filter="url(#soft)"/>
+      <ellipse cx="200" cy="56" rx="194" ry="44" fill="url(#gPlate)"/>
+      <ellipse cx="200" cy="56" rx="184" ry="39" fill="none" stroke="#b3121f" stroke-width="2.2" opacity=".75"/>
+      <ellipse cx="200" cy="56" rx="178" ry="36.5" fill="none" stroke="#b3121f" stroke-width=".8" opacity=".5"/>
+      <ellipse cx="200" cy="60" rx="140" ry="26" fill="url(#gWell)"/>
+    </g>
+  </defs>
+</svg>
+
+<style>
+header{position:sticky;top:0;z-index:6;background:var(--bar);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:"Young Serif",Georgia,serif;font-size:clamp(22px,3vw,28px);margin:0;white-space:nowrap}
+.brand svg{width:34px;height:auto}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;order:3;flex-basis:100%}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;color:var(--soft);font-weight:600;padding:0 14px}
+nav button[aria-selected=true]{background:var(--ink);color:#8e0d18}
+.badge{display:inline-block;margin-left:6px;background:var(--gold);color:#3a1a00;border-radius:999px;padding:0 7px;font-size:12px;line-height:20px}
+.tools{margin-left:auto;display:flex;gap:6px;align-items:center}
+.icon{width:44px;padding:0;display:grid;place-items:center;color:var(--soft)}
+.icon svg{width:22px;height:22px}
+.acctbtn{display:flex;align-items:center;gap:8px;padding:0 14px 0 6px;color:var(--ink);background:rgba(255,255,255,.1)}
+.av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c,#7a3b2e);color:#fff;font-size:13px;font-weight:700;flex:none}
+@media (min-width:980px){nav{order:0;flex-basis:auto}}
+@media (max-width:520px){#acctLbl{display:none}.acctbtn{padding:0 6px}.brand{font-size:21px}.brand svg{width:28px}}
+</style>
+<header id="top"><div class="wrap bar">
+  <a class="brand" href="#cookie"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 6 6 8 4 26c-2 14 12 24 27 22-3-8-2-24 1-34Zm0 0c8-8 26-6 28 12 2 14-12 24-27 22 3-8 2-24-1-34Z" fill="#eaa94c"/></svg>Fortune cookie</a>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" id="t-cookie" data-v="cookie" aria-selected="true">Cookie</button>
+    <button role="tab" id="t-history" data-v="history" aria-selected="false">My fortunes</button>
+    <button role="tab" id="t-friends" data-v="friends" aria-selected="false">Friends<span class="badge" id="inboxN" hidden>0</span></button>
+    <button role="tab" id="t-group" data-v="group" aria-selected="false">Group</button>
+    <button role="tab" id="t-submit" data-v="submit" aria-selected="false">Share a fortune</button>
+    <button role="tab" id="t-review" data-v="review" aria-selected="false" hidden>Review<span class="badge" id="pendN" hidden>0</span></button>
+  </nav>
+  <div class="tools">
+    <button class="icon" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound effects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="soundWaves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+    <button class="acctbtn" id="acctBtn" type="button"><span class="av" id="acctAv">?</span><span id="acctLbl">Guest</span></button>
+  </div>
+</div></header>
+
+<style>
+.cookie-host{width:min(560px,100%);margin:0 auto}
+.cookie-host.small{width:min(440px,100%)}
+.cstage{position:relative;width:100%;aspect-ratio:560/430;user-select:none;-webkit-user-select:none}
+.plate{position:absolute;left:0;bottom:0;width:100%;height:auto;overflow:visible}
+.cshadow{transform-origin:200px 56px;transition:transform .8s,opacity .8s}
+.open .cshadow{transform:scaleX(1.55);opacity:.18}
+.cookie{position:absolute;left:10%;width:80%;top:29%;aspect-ratio:400/260;animation:float 3.6s ease-in-out infinite;pointer-events:none}
+.cookie *,.plate{pointer-events:none}
+.cookie.drop{animation:drop .75s cubic-bezier(.3,1.35,.55,1) both,float 3.6s .75s ease-in-out infinite}
+.cstage:not(.open):not(.cracking):hover .cookie{animation:wig .55s ease-in-out}
+.cracking .cookie{animation:shake .32s linear}
+.open .cookie{animation:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-7px) rotate(.6deg)}}
+@keyframes wig{25%{transform:rotate(-3.5deg)}75%{transform:rotate(3.5deg)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-3px,1px) rotate(-1.5deg)}40%{transform:translate(3px,-1px) rotate(1.5deg)}60%{transform:translate(-2px,0) rotate(-1deg)}80%{transform:translate(2px,1px) rotate(1deg)}}
+@keyframes drop{0%{transform:translateY(-90%) rotate(-10deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+.half{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform;transform-origin:50% 82%;transition:transform 1s cubic-bezier(.16,.9,.24,1.04)}
+.open .hl{transform:translate(-25%,9%) rotate(-27deg)}
+.open .hr{transform:translate(25%,9%) rotate(27deg)}
+@media (max-width:600px){.open .hl{transform:translate(-13%,10%) rotate(-24deg)}.open .hr{transform:translate(13%,10%) rotate(24deg)}}
+.crk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.crk polyline{fill:none;stroke:#4a2406;stroke-width:2.6;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240}
+.cracking .crk polyline{transition:stroke-dashoffset .3s ease-in;stroke-dashoffset:0}
+.open .crk{opacity:0;transition:opacity .15s}
+.golden .half{filter:saturate(1.55) brightness(1.13) sepia(.12) drop-shadow(0 0 14px rgba(255,214,110,.8))}
+.sparkles{position:absolute;inset:-6%;pointer-events:none;display:none}
+.golden .sparkles{display:block}
+.sparkles i{position:absolute;width:12px;height:12px;background:#fff6c8;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:twinkle 1.8s ease-in-out infinite}
+.sparkles i:nth-child(1){left:12%;top:18%}.sparkles i:nth-child(2){left:82%;top:12%;animation-delay:.4s}.sparkles i:nth-child(3){left:90%;top:58%;animation-delay:.9s;width:9px;height:9px}.sparkles i:nth-child(4){left:4%;top:62%;animation-delay:1.3s;width:9px;height:9px}.sparkles i:nth-child(5){left:50%;top:0;animation-delay:.7s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.hit{position:absolute;left:10%;width:80%;top:27%;height:58%;border-radius:45%;z-index:3;padding:0}
+.hit:disabled{opacity:1;cursor:default}
+.slip{position:absolute;left:50%;top:13%;width:min(88%,440px);z-index:4;visibility:hidden;perspective:900px;transform:translateX(-50%);cursor:pointer}
+.open .slip{visibility:visible;animation:emerge .95s .22s cubic-bezier(.2,.9,.25,1) both}
+@keyframes emerge{0%{opacity:0;transform:translate(-50%,95%) scale(.06,.25) rotate(-8deg)}35%{opacity:1;transform:translate(-50%,40%) scale(.14,1) rotate(-4deg)}100%{opacity:1;transform:translate(-50%,0) scale(1) rotate(-1.5deg)}}
+.slip3d{position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.8,.3,1)}
+.flipped .slip3d{transform:rotateY(180deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;color:#2a1712;padding:20px 24px 14px;box-shadow:0 14px 28px rgb(0 0 0/.35);
+  background:linear-gradient(90deg,rgba(0,0,0,.05),transparent 6%,transparent 94%,rgba(0,0,0,.05)),repeating-linear-gradient(0deg,rgba(120,80,40,.035) 0 1px,transparent 1px 3px),var(--paper)}
+.back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:12px}
+.ftext{font-family:"Young Serif",Georgia,serif;font-size:clamp(17px,2.8vw,22px);line-height:1.35;margin:0;text-align:center}
+.lucky{margin:12px 0 0;padding-top:9px;border-top:1px dashed #d9b9a6;font-size:13px;color:#a3121e;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nums{font-weight:700;letter-spacing:.06em;word-spacing:.25em}
+.lc{font-size:12px;color:#a3121e;font-weight:700}
+.hz{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:clamp(30px,6vw,40px);line-height:1.1;color:#2a1712}
+.py{font-style:italic;color:#6b4a3a}
+.en{font-size:14px}
+.countdown{position:absolute;inset:0 0 auto;height:34%;display:grid;place-items:center;z-index:5;pointer-events:none;font:400 clamp(80px,18vw,150px)/1 "Young Serif",Georgia,serif;color:var(--ink);text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.countdown.pop{animation:pop .8s ease-out both}
+@keyframes pop{0%{transform:scale(1.8);opacity:0}18%{transform:scale(1);opacity:1}72%{transform:scale(.96);opacity:1}100%{transform:scale(.8);opacity:0}}
+.noanim,.noanim *{transition:none!important;animation:none!important}
+
+#v-cookie{padding:18px 0 48px;text-align:center}
+.goldtag{display:inline-block;margin:0 0 4px;background:linear-gradient(90deg,#f9d466,#f5b62e,#ffe9a3);color:#4a2a00;font-weight:700;padding:6px 16px;border-radius:999px;font-size:14px}
+.hint{margin:6px 0 0;color:var(--soft);font-size:17px;min-height:1.6em}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.pill{background:rgba(255,255,255,.14);color:var(--ink);display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.pill svg{width:18px;height:18px}
+.pill[aria-pressed=true]{background:var(--ink);color:#8e0d18}
+.pill.gold{background:var(--gold);color:#3a1a00;font-weight:700}
+.count{margin:22px 0 0;font-size:14px;color:var(--soft)}
+</style>
+<main>
+<section id="v-cookie" class="view">
+  <div class="wrap">
+    <p class="goldtag" id="goldTag" hidden>A golden cookie! Only about 1 in 15 are golden.</p>
+    <div id="soloCookie" class="cookie-host"></div>
+    <p id="soloHint" class="hint">Tap the cookie to crack it open.</p>
+    <div id="soloActs" class="acts" hidden>
+      <button class="pill" id="aFlip" type="button">Turn it over</button>
+      <button class="pill" id="aFav" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>Favorite</button>
+      <button class="pill" id="aCopy" type="button">Copy</button>
+      <button class="pill" id="aShare" type="button" hidden>Share</button>
+      <button class="pill gold" id="aAgain" type="button">Open another cookie</button>
+    </div>
+    <p id="count" class="count">Opening the fortune jar…</p>
+  </div>
+</section>
+
+<style>
+.panel{padding:30px 0 64px}
+.panel .wrap{max-width:820px}
+.panel h2{font-size:clamp(32px,5vw,46px);margin:0 0 8px}
+.lede{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.card{background:var(--card);color:var(--cink);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(40,0,5,.25)}
+.card+.card,.card+.grid2,.grid2+.card{margin-top:18px}
+.card h3{margin:0 0 6px;font-size:21px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.grid2 .card+.card{margin-top:0}
+label{display:block;font-weight:600;margin:0 0 6px}
+textarea,input[type=text],input[type=search]{width:100%;font-size:16px;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--cink)}
+textarea{min-height:104px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.row.left{justify-content:flex-start}
+.row>input{flex:1 1 180px}
+.meta{font-size:13px;opacity:.78}
+.go{background:#b3121f;color:#fff}
+.ghost{color:var(--cink);border:2px solid var(--line)}
+.ghost.sm{min-height:38px;padding:0 14px;font-size:14px}
+.msg{margin:10px 0 0;font-weight:600;min-height:1.5em}
+.empty{opacity:.72;margin:8px 0}
+.bigcode{font:400 clamp(30px,6vw,40px)/1 "Young Serif",Georgia,serif;letter-spacing:.14em;margin:4px 0 0}
+code{overflow-wrap:anywhere;background:rgba(127,90,60,.15);padding:2px 6px;border-radius:6px;font-size:13px}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.stats div{border-top:3px solid var(--gold);padding-top:8px}
+.stats b{display:block;font:400 clamp(30px,6vw,46px)/1 "Young Serif",Georgia,serif;color:var(--ink)}
+.stats span{font-size:14px;color:var(--soft)}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filters button{min-height:38px;padding:0 14px;border:2px solid var(--line);font-weight:600;font-size:14px}
+.filters button[aria-pressed=true]{background:#b3121f;border-color:#b3121f;color:#fff}
+.hlist{list-style:none;margin:14px 0 0;padding:0}
+.hlist li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start}
+.hlist li:first-child{border-top:0}
+.htext{font-family:"Young Serif",Georgia,serif;font-size:18px;line-height:1.35;margin:0}
+.hmeta{font-size:13px;opacity:.78;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;background:rgba(179,18,31,.12);color:#b3121f}
+@media (prefers-color-scheme:dark){.tag{background:rgba(255,200,180,.12);color:#ffcfc4}}
+.tag.g{background:#f5b62e;color:#3a1a00}
+.hacts{display:flex;gap:4px}
+.hacts button{min-height:40px;min-width:40px;padding:0 10px;border-radius:10px;font-weight:600;font-size:14px;color:var(--cink)}
+.hacts button:hover{background:rgba(127,90,60,.12)}
+.hacts button[aria-pressed=true]{color:#c58a00}
+.hacts button[aria-pressed=false] svg{opacity:.3}
+.hacts svg{width:20px;height:20px;vertical-align:-4px}
+@media (max-width:520px){.hlist li{grid-template-columns:minmax(0,1fr)}.hacts{justify-content:flex-start}}
+.more{margin-top:12px}
+.plist{list-style:none;margin:8px 0 0;padding:0}
+.plist>li{border-top:1px solid var(--line);padding:12px 0}
+.plist>li:first-child{border-top:0}
+.prow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.prow .who{flex:1 1 160px;display:flex;gap:10px;align-items:center}
+.prow .who b{display:block}
+.sub{margin:10px 0 0 42px;padding-left:12px;border-left:3px solid var(--line)}
+</style>
+<section id="v-history" class="panel" hidden><div class="wrap">
+  <h2>My fortunes</h2>
+  <p class="lede" id="histLede">Every cookie you open is kept here.</p>
+  <div class="stats">
+    <div><b id="stOpened">0</b><span>cookies opened</span></div>
+    <div><b id="stStreak">0</b><span>day streak</span></div>
+    <div><b id="stGold">0</b><span>golden cookies</span></div>
+    <div><b id="stFav">0</b><span>favorites</span></div>
+  </div>
+  <div class="card">
+    <div class="filters" role="group" aria-label="Show">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="fav" aria-pressed="false">Favorites</button>
+      <button type="button" data-f="golden" aria-pressed="false">Golden</button>
+      <button type="button" data-f="group" aria-pressed="false">From groups</button>
+    </div>
+    <label for="histQ" class="sr">Search your fortunes</label>
+    <input type="search" id="histQ" placeholder="Search your fortunes">
+    <ul class="hlist" id="histList"></ul>
+    <button id="histMore" class="ghost more" type="button" hidden>Show more</button>
+  </div>
+</div></section>
+
+<section id="v-friends" class="panel" hidden><div class="wrap">
+  <h2>Friends</h2>
+  <p class="lede">Add a friend with their code and they'll see the fortunes you open. Once they add you back, you'll see theirs too.</p>
+  <div id="friendsGate" class="card" hidden></div>
+  <div id="friendsMain" hidden>
+    <div class="grid2">
+      <div class="card">
+        <h3>You</h3>
+        <form id="nameForm" novalidate>
+          <label for="nameIn">Your name</label>
+          <div class="row" style="margin-top:0"><input id="nameIn" type="text" maxlength="30" autocomplete="nickname"><button class="go" type="submit">Save</button></div>
+        </form>
+        <div id="codeBox" hidden>
+          <p class="meta" style="margin:16px 0 0">Your friend code</p>
+          <p class="bigcode" id="myCode"></p>
+          <div class="row left"><button class="ghost sm" id="copyCode" type="button">Copy code</button><button class="ghost sm" id="copyInvite" type="button">Copy invite link</button></div>
+        </div>
+      </div>
+      <form class="card" id="addFriendForm" novalidate>
+        <h3>Add a friend</h3>
+        <label for="friendCode">Their friend code</label>
+        <div class="row" style="margin-top:0"><input id="friendCode" type="text" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABC234"><button class="go" type="submit">Add</button></div>
+        <p class="msg" id="friendMsg" role="status"></p>
+      </form>
+    </div>
+    <div class="card" id="inboxCard" hidden><h3>Added you</h3><p class="meta">These people can already show you their fortunes once you add them back.</p><ul class="plist" id="inboxList"></ul></div>
+    <div class="card"><div class="row" style="margin-top:0"><h3 style="margin:0">Your friends</h3><button class="ghost sm" id="refreshFriends" type="button">Refresh</button></div><ul class="plist" id="friendList"></ul></div>
+    <div class="card"><h3>Latest from friends</h3><ul class="hlist" id="feed"></ul></div>
+  </div>
+</div></section>
+
+<style>
+.chips{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:flex;align-items:center;gap:8px;background:rgba(127,90,60,.1);border-radius:999px;padding:4px 6px 4px 4px;font-weight:600}
+.chips .av{width:28px;height:28px;font-size:12px}
+.chips button{min-height:28px;width:28px;padding:0;border-radius:50%;font-size:16px;line-height:1}
+.chips small{font-weight:700;color:#b3121f;font-size:11px}
+.ontitle{font-size:26px;margin:28px 0 12px;text-align:center}
+.results{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.results li{background:var(--paper);color:#2a1712;padding:16px 18px;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:deal .6s cubic-bezier(.2,.9,.3,1.2) both}
+.results li.me{outline:3px solid var(--gold)}
+.results .who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px}
+.results .who .av{width:26px;height:26px;font-size:11px}
+.results p{margin:0;font-family:"Young Serif",Georgia,serif;font-size:17px;line-height:1.35}
+.results .ln{font:700 12px Figtree,sans-serif;color:#a3121e;margin-top:8px;letter-spacing:.05em}
+@keyframes deal{from{opacity:0;transform:translateY(24px) rotate(-4deg) scale(.9)}to{opacity:1;transform:none}}
+#gStatus{margin:0;font-size:15px;opacity:1}
+</style>
+<section id="v-group" class="panel" hidden><div class="wrap">
+  <h2>Group cookies</h2>
+  <p class="lede">Open cookies together. Everyone joins with a code, the host counts down, and every cookie cracks at the same moment.</p>
+  <div id="groupGate" class="card" hidden></div>
+  <div id="groupJoin" hidden>
+    <form class="card" id="gNameForm" novalidate hidden>
+      <h3>First, your name</h3>
+      <label for="gNameIn">This is what the group sees</label>
+      <div class="row" style="margin-top:0"><input id="gNameIn" type="text" maxlength="30" autocomplete="nickname"><button class="go" type="submit">Save</button></div>
+    </form>
+    <div class="grid2">
+      <div class="card"><h3>Start a session</h3><p class="meta">You'll get a code to share. You run the countdown.</p><div class="row left"><button class="go" id="gCreate" type="button">Start a session</button></div></div>
+      <form class="card" id="gJoinForm" novalidate><h3>Join a session</h3><label for="gCode">Session code</label><div class="row" style="margin-top:0"><input id="gCode" type="text" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="KX7PQ"><button class="go" type="submit">Join</button></div></form>
+    </div>
+    <p class="msg" id="gMsg" role="status"></p>
+  </div>
+  <div id="groupRoom" hidden>
+    <div class="card">
+      <div class="row" style="margin-top:0;align-items:flex-end">
+        <div><p class="meta" style="margin:0">Session code</p><p class="bigcode" id="gRoomCode"></p></div>
+        <button class="ghost sm" id="gCopy" type="button">Copy invite link</button>
+      </div>
+      <ul class="chips" id="gMembers"></ul>
+      <div class="row">
+        <p id="gStatus"></p>
+        <span class="row left" style="margin:0"><button class="ghost" id="gLeave" type="button">Leave</button><button class="go" id="gStart" type="button">Crack together</button></span>
+      </div>
+    </div>
+    <div id="groupCookie" class="cookie-host small" style="margin-top:12px"></div>
+    <div class="acts" id="gActs" hidden><button class="pill" id="gFlip" type="button">Turn it over</button><button class="pill" id="gFav" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>Favorite</button></div>
+    <h3 class="ontitle" id="gResTitle" hidden>Everyone's fortunes</h3>
+    <ul class="results" id="gResults"></ul>
+  </div>
+</div></section>
+
+<style>
+.item{border-top:1px solid var(--line);padding:14px 0}
+.item:first-of-type{border-top:0}
+.item textarea{min-height:70px}
+.flist{list-style:none;margin:12px 0 0;padding:0;max-height:520px;overflow:auto}
+.flist li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.flist li span{flex:1}
+.flist button{min-height:40px;padding:0 14px}
+</style>
+<section id="v-submit" class="panel" hidden><div class="wrap">
+  <h2>Share a fortune</h2>
+  <p class="lede">Write a fortune for someone else to find. Each one is reviewed before it goes into the jar, so it may take a little while to turn up in a cookie.</p>
+  <form id="subForm" class="card" novalidate>
+    <label for="subText">Your fortune</label>
+    <textarea id="subText" maxlength="160" placeholder="A small kindness today will come back to you twice."></textarea>
+    <div class="row"><span class="meta" id="subLen">0 / 160</span></div>
+    <label for="subName" style="margin-top:14px">Your name <span class="meta">(optional, only the reviewer sees it)</span></label>
+    <input type="text" id="subName" maxlength="40" autocomplete="nickname">
+    <div class="row"><button class="go" type="submit" id="subBtn">Send for review</button></div>
+    <p class="msg" id="subMsg" role="status"></p>
+  </form>
+</div></section>
+
+<section id="v-review" class="panel" hidden><div class="wrap">
+  <h2>Review fortunes</h2>
+  <p class="lede">Edit a submission if it needs a tweak, then approve it into the jar or reject it. Only the owner sees this tab.</p>
+  <div class="card"><h3>Pending submissions</h3><div id="pending"><p class="empty">Loading…</p></div></div>
+  <form class="card" id="addForm" novalidate>
+    <h3>Add a fortune directly</h3>
+    <label for="addText" class="meta" style="font-weight:400">Goes straight into the jar.</label>
+    <textarea id="addText" maxlength="160"></textarea>
+    <div class="row"><span class="meta" id="addLen">0 / 160</span><button class="go" type="submit">Add to jar</button></div>
+  </form>
+  <div class="card">
+    <h3>In the jar (<span id="jarN">0</span>)</h3>
+    <div class="row" id="seedRow" hidden><span>The jar is empty, so visitors get the 20 classic fortunes. Copy those in so you can edit them?</span><button class="go" type="button" id="seedBtn">Add classic fortunes</button></div>
+    <label for="jarQ" class="meta" style="font-weight:400;margin-top:12px">Search</label>
+    <input type="search" id="jarQ" placeholder="Filter fortunes">
+    <ul class="flist" id="jar"></ul>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{position:relative;z-index:1;background:var(--bar);color:var(--soft);font-size:14px}
+footer .wrap{padding-block:14px}
+footer p{margin:0}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(460px,calc(100% - 32px));background:var(--card);color:var(--cink);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(20,0,3,.55)}
+.dlg{padding:24px}
+.dlg h3{margin:0 0 8px;font-size:24px}
+.dlg p{margin:0 0 10px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;background:#1c0507;color:#fff6ec;padding:10px 12px 10px 18px;border-radius:999px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgb(0 0 0/.35);max-width:calc(100% - 32px)}
+#toast button{background:var(--gold);color:#3a1a00;min-height:36px;padding:0 14px}
+</style>
+<footer><div class="wrap"><p id="footNote">Fortunes are shared by visitors and reviewed before they appear.</p></div></footer>
+
+<dialog id="acct"><div class="dlg">
+  <h3 id="acctTitle">Your account</h3>
+  <p id="acctText"></p>
+  <p class="meta" id="acctUid" hidden>Your user ID: <code id="acctUidV"></code><br>You only need this once, to make your account the site owner.</p>
+  <div class="row"><button class="ghost" type="button" id="acctClose">Close</button><button class="go" type="button" id="acctAction" hidden></button></div>
+</div></dialog>
+<div id="toast" role="status" hidden><span id="toastT"></span><button id="toastB" type="button" hidden>Undo</button></div>
+
+<script type="module">
+// Firebase web config. These values are meant to be public; firestore.rules decides who can write.
+const CONFIG = {
+  apiKey: "AIzaSyDbSa49b1PQ6xkfzqWH7yxjFEjxqZDRkac",
+  authDomain: "fortune-cookie-c5cf9.firebaseapp.com",
+  projectId: "fortune-cookie-c5cf9",
+  appId: "1:12575708020:web:d11a7d2f348e35afec1221",
+};
+const FB_VERSION = '10.12.2';
+
+const STARTERS = [
+  "A small kindness today will come back to you twice.",
+  "The question you are afraid to ask has the answer you need.",
+  "Your next good idea will arrive while you are doing something else.",
+  "Patience is not waiting. It is how you behave while you wait.",
+  "Someone is quietly grateful you exist.",
+  "The detour you are dreading leads somewhere worth seeing.",
+  "Finish the thing you started. Future you is already thanking you.",
+  "A surprising message will make your week.",
+  "You are closer to the top of the hill than you think.",
+  "Curiosity will open a door that effort alone could not.",
+  "Today is a good day to learn the name of someone you see often.",
+  "Your mistakes are drafts, not verdicts.",
+  "Help will come from the person you least expected.",
+  "Rest is part of the work. Take some.",
+  "A long-forgotten plan deserves a second look.",
+  "You will soon laugh at something you are worried about now.",
+  "Say yes to the next invitation you almost decline.",
+  "The best time to start was yesterday. The second best is after this cookie.",
+  "Your stubbornness will be renamed determination by those who watch you succeed.",
+  "Good things are cooking. Some of them are cookies.",
+];
+const WORDS = [
+  ['你好','nǐ hǎo','hello'],['谢谢','xièxie','thank you'],['朋友','péngyou','friend'],['幸运','xìngyùn','lucky'],
+  ['快乐','kuàilè','happy'],['月亮','yuèliang','moon'],['茶','chá','tea'],['猫','māo','cat'],['书','shū','book'],
+  ['梦想','mèngxiǎng','dream'],['勇气','yǒngqì','courage'],['家','jiā','home'],['时间','shíjiān','time'],
+  ['水','shuǐ','water'],['山','shān','mountain'],['星星','xīngxing','star'],['微笑','wēixiào','smile'],
+  ['饺子','jiǎozi','dumpling'],['学习','xuéxí','to study'],['明天','míngtiān','tomorrow'],
+];
+const GOLD = 1 / 15;
+const ZIG = '200,84 196,100 205,118 194,138 205,158 197,178 201,194';
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function h(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k in e && !k.includes('-')) e[k] = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...kids.flat().filter(x => x != null && x !== false));
+  return e;
+}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clean = s => String(s || '').trim().replace(/\s+/g, ' ');
+const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const randCode = n => Array.from({ length: n }, () => ALPHA[Math.floor(Math.random() * ALPHA.length)]).join('');
+const normCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function luckyNums() { const s = new Set(); while (s.size < 6) s.add(1 + Math.floor(Math.random() * 49)); return [...s].sort((a, b) => a - b).join(' '); }
+const pickWord = () => Math.floor(Math.random() * WORDS.length);
+const wordAt = i => WORDS[i] || WORDS[0];
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+function fmtWhen(t) {
+  const d = new Date(t);
+  if (dayKey(t) === dayKey(Date.now())) return 'Today, ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  const o = { month: 'short', day: 'numeric' }; if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
+  return d.toLocaleDateString([], o);
+}
+function hue(id) { let x = 7; for (const c of String(id)) x = (x * 31 + c.charCodeAt(0)) >>> 0; return x % 360; }
+function initials(n) { const p = clean(n).split(' ').filter(Boolean); return ((p[0]?.[0] || '?') + (p[1]?.[0] || '')).toUpperCase(); }
+function avatar(id, name) { const s = h('span', { class: 'av', 'aria-hidden': 'true' }, initials(name)); s.style.setProperty('--c', `hsl(${hue(id)} 52% 40%)`); return s; }
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+async function copy(text, what = 'Copied.') {
+  try { await navigator.clipboard.writeText(text); toast(what); } catch { toast('Could not copy here. Select the text instead.'); }
+}
+const siteURL = () => location.origin + location.pathname;
+const STAR = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/>'; return s; };
+
+/* ---------- toast ---------- */
+let toastTimer;
+function toast(text, undo) {
+  $('#toastT').textContent = text;
+  const b = $('#toastB'); b.hidden = !undo;
+  b.onclick = () => { $('#toast').hidden = true; undo && undo(); };
+  $('#toast').hidden = false; clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('#toast').hidden = true; }, undo ? 7000 : 3200);
+}
+
+/* ---------- sound ---------- */
+const sound = {
+  on: ls.get('fc-sound', true), ctx: null,
+  ensure() {
+    if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { this.ctx = new AC(); } catch { return null; } }
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    return this.ctx;
+  },
+  burst(t, dur, freq, q, vol, type = 'bandpass') {
+    const c = this.ctx, b = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = c.createBufferSource(); s.buffer = b;
+    const f = c.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f).connect(g).connect(c.destination); s.start(t); s.stop(t + dur + 0.02);
+  },
+  tone(t, freq, dur, vol) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+  },
+  play(kind) {
+    if (!this.on) return; const c = this.ensure(); if (!c) return; const t = c.currentTime;
+    if (kind === 'crack') { this.burst(t, .08, 2800, 1.2, .8); this.burst(t + .03, .11, 1800, 1, .55); this.burst(t + .075, .16, 950, .8, .3); }
+    if (kind === 'rustle') this.burst(t, .38, 5200, .5, .1, 'highpass');
+    if (kind === 'tick') this.tone(t, 660, .12, .18);
+    if (kind === 'chime') { this.tone(t, 1046, .5, .14); this.tone(t + .12, 1568, .7, .12); }
+  },
+};
+function renderSound() {
+  $('#soundBtn').setAttribute('aria-pressed', sound.on);
+  $('#soundBtn').setAttribute('aria-label', sound.on ? 'Sound effects on' : 'Sound effects off');
+  $('#soundWaves').style.opacity = sound.on ? 1 : .2;
+}
+$('#soundBtn').addEventListener('click', () => { sound.on = !sound.on; ls.set('fc-sound', sound.on); renderSound(); if (sound.on) sound.ensure(); });
+document.addEventListener('pointerdown', () => { if (sound.on) sound.ensure(); }, { once: true });
+renderSound();
+
+/* ---------- cookie texture specks ---------- */
+{
+  const g = document.getElementById('specks'), NS = 'http://www.w3.org/2000/svg';
+  let s = 11; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  for (let i = 0; i < 90; i++) {
+    const e = document.createElementNS(NS, 'ellipse');
+    e.setAttribute('cx', (40 + r() * 320).toFixed(1)); e.setAttribute('cy', (45 + r() * 160).toFixed(1));
+    e.setAttribute('rx', (0.6 + r() * 1.8).toFixed(1)); e.setAttribute('ry', (0.5 + r() * 1.2).toFixed(1));
+    e.setAttribute('opacity', (0.2 + r() * 0.5).toFixed(2)); g.append(e);
+  }
+}
+
+/* ---------- background bokeh ---------- */
+{
+  const cv = $('#bokeh'), cx = cv.getContext('2d'); let W = 0, H = 0, parts = [], raf = 0;
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+  const make = () => { parts = Array.from({ length: W < 600 ? 14 : 26 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 8 + Math.random() * 36, a: .05 + Math.random() * .15, s: .08 + Math.random() * .25, p: Math.random() * 6.28, c: Math.random() < .7 ? '255,196,110' : '255,140,120' })); };
+  const draw = t => {
+    cx.clearRect(0, 0, W, H);
+    for (const b of parts) {
+      if (!reduce) { b.y -= b.s; b.x += Math.sin(t / 4000 + b.p) * .15; if (b.y < -b.r) { b.y = H + b.r; b.x = Math.random() * W; } }
+      const g = cx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+      g.addColorStop(0, `rgba(${b.c},${b.a})`); g.addColorStop(1, `rgba(${b.c},0)`);
+      cx.fillStyle = g; cx.beginPath(); cx.arc(b.x, b.y, b.r, 0, 6.283); cx.fill();
+    }
+    if (!reduce && !document.hidden) raf = requestAnimationFrame(draw);
+  };
+  size(); make(); raf = requestAnimationFrame(draw);
+  addEventListener('resize', () => { size(); make(); if (reduce) draw(0); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !reduce) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); } });
+  const hdr = $('#top'); const setHH = () => document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px');
+  const hro = new ResizeObserver(setHH); hro.observe(hdr); setHH();
+}
+
+/* ---------- cookie component ---------- */
+const COOKIE_HTML = `<div class="cstage">
+  <svg class="plate" viewBox="0 0 400 110" aria-hidden="true"><use href="#plateArt"/><ellipse class="cshadow" cx="200" cy="56" rx="122" ry="14" fill="#5a2a05" opacity=".38" filter="url(#soft)"/></svg>
+  <div class="cookie">
+    <svg class="half hl" viewBox="0 0 400 260" aria-hidden="true"><use href="#cookieArt" clip-path="url(#clipL)"/></svg>
+    <svg class="half hr" viewBox="0 0 400 260" aria-hidden="true"><use href="#cookieArt" clip-path="url(#clipR)"/></svg>
+    <svg class="crk" viewBox="0 0 400 260" aria-hidden="true"><polyline points="${ZIG}"/></svg>
+    <div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <canvas class="fx" aria-hidden="true"></canvas>
+  <button class="hit" type="button" aria-label="Crack open the fortune cookie"></button>
+  <div class="slip" title="Turn it over"><div class="slip3d">
+    <div class="face front"><p class="ftext" aria-live="polite"></p><p class="lucky"><span>Lucky numbers</span><span class="nums"></span></p></div>
+    <div class="face back" aria-hidden="true"><span class="lc">Learn Chinese</span><span class="hz" lang="zh-Hans"></span><span class="py"></span><span class="en"></span></div>
+  </div></div>
+  <div class="countdown" aria-live="assertive"></div>
+</div>`;
+
+class Cookie {
+  constructor(host, onTap) {
+    host.innerHTML = COOKIE_HTML;
+    this.el = $('.cstage', host); this.cookie = $('.cookie', this.el); this.fx = $('.fx', this.el);
+    this.hit = $('.hit', this.el); this.cd = $('.countdown', this.el);
+    this.state = 'whole'; this.golden = false; this.parts = []; this.raf = 0;
+    this.hit.addEventListener('click', () => onTap(this));
+    $('.slip', this.el).addEventListener('click', () => this.flip());
+    const ro = new ResizeObserver(() => this.size()); ro.observe(this.el); this.ro = ro;
+  }
+  size() { const r = this.el.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); this.w = r.width; this.ht = r.height; this.dpr = d; this.fx.width = Math.round(r.width * d); this.fx.height = Math.round(r.height * d); }
+  setGolden(g) { this.golden = !!g; this.el.classList.toggle('golden', this.golden); }
+  crack(f) {
+    if (this.state !== 'whole') return Promise.resolve(false);
+    this.state = 'opening';
+    $('.ftext', this.el).textContent = f.text;
+    $('.nums', this.el).textContent = f.lucky;
+    const [hz, py, en] = f.word; $('.hz', this.el).textContent = hz; $('.py', this.el).textContent = py; $('.en', this.el).textContent = en;
+    this.el.classList.remove('flipped'); this.el.classList.add('cracking');
+    this.hit.disabled = true; this.hit.setAttribute('aria-label', 'Fortune cookie, opened');
+    return new Promise(res => setTimeout(() => {
+      this.el.classList.add('open'); sound.play('crack'); if (this.golden) sound.play('chime');
+      this.burst();
+      setTimeout(() => sound.play('rustle'), 330);
+      setTimeout(() => { this.state = 'open'; res(true); }, reduce ? 0 : 900);
+    }, reduce ? 0 : 320));
+  }
+  reset(golden) {
+    cancelAnimationFrame(this.raf); this.fx.getContext('2d').clearRect(0, 0, this.fx.width, this.fx.height);
+    this.el.classList.add('noanim');
+    this.el.classList.remove('open', 'cracking', 'flipped');
+    this.setGolden(golden);
+    void this.el.offsetWidth;
+    this.el.classList.remove('noanim');
+    this.cookie.classList.remove('drop'); void this.cookie.offsetWidth; this.cookie.classList.add('drop');
+    this.state = 'whole'; this.hit.disabled = false; this.hit.setAttribute('aria-label', 'Crack open the fortune cookie');
+  }
+  flip() { if (this.state === 'open') { this.el.classList.toggle('flipped'); sound.play('rustle'); return true; } return false; }
+  count(n) { this.cd.textContent = n; this.cd.classList.remove('pop'); void this.cd.offsetWidth; if (n !== '') this.cd.classList.add('pop'); }
+  burst() {
+    if (reduce || !this.w) return;
+    const cx = this.w * .5, cy = this.ht * .55, floor = this.ht * .84;
+    const cols = this.golden ? ['#ffe08a', '#f7c948', '#fff3c4', '#e8a92b'] : ['#eaa94c', '#d18a2f', '#f5c86c', '#b8701f'];
+    this.parts = [];
+    for (let i = 0; i < 48; i++) {
+      const a = -Math.PI / 2 + (Math.random() - .5) * 2.7, sp = 2 + Math.random() * 7;
+      this.parts.push({ x: cx + (Math.random() - .5) * 18, y: cy + (Math.random() - .5) * this.ht * .25, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1, r: 1.2 + Math.random() * 3.6, rot: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % 4], life: 0, n: 3 + (i % 3) });
+    }
+    if (this.golden) for (let i = 0; i < 22; i++) this.parts.push({ spark: true, x: cx + (Math.random() - .5) * this.w * .6, y: cy + (Math.random() - .5) * this.ht * .4, vx: (Math.random() - .5) * 1.2, vy: -.4 - Math.random() * 1.2, r: 3 + Math.random() * 5, life: -Math.random() * 30 });
+    const ctx = this.fx.getContext('2d'); let last = performance.now();
+    cancelAnimationFrame(this.raf);
+    const step = now => {
+      const dt = Math.min(2, (now - last) / 16.7); last = now;
+      ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); ctx.clearRect(0, 0, this.w, this.ht);
+      let alive = 0;
+      for (const p of this.parts) {
+        p.life += dt;
+        if (p.life < 0) { alive++; continue; }
+        if (p.spark) {
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          const a = Math.sin(Math.min(1, p.life / 70) * Math.PI); if (p.life > 70) continue; alive++;
+          ctx.globalAlpha = a; ctx.fillStyle = '#fff6c8'; ctx.beginPath();
+          for (let k = 0; k < 8; k++) { const ang = k * Math.PI / 4, rr = k % 2 ? p.r * .3 : p.r; ctx[k ? 'lineTo' : 'moveTo'](p.x + Math.cos(ang) * rr, p.y + Math.sin(ang) * rr); }
+          ctx.closePath(); ctx.fill(); continue;
+        }
+        p.vy += .32 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+        if (p.y > floor - p.r && p.vy > 0) { p.y = floor - p.r; p.vy *= -.33; p.vx *= .7; p.vr *= .6; }
+        const fade = p.life > 75 ? 1 - (p.life - 75) / 30 : 1; if (fade <= 0) continue; alive++;
+        ctx.globalAlpha = fade; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c; ctx.beginPath();
+        for (let k = 0; k < p.n; k++) { const ang = k / p.n * Math.PI * 2, rr = p.r * (.7 + ((k * 7 + p.n) % 3) * .2); ctx[k ? 'lineTo' : 'moveTo'](Math.cos(ang) * rr, Math.sin(ang) * rr); }
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+      if (alive) this.raf = requestAnimationFrame(step); else ctx.clearRect(0, 0, this.w, this.ht);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+}
+
+/* ---------- state ---------- */
+let F = null, A = null, db = null, auth = null;     // Firebase modules and handles, null in offline mode
+let user = null, profile = null, isAdmin = false;
+const jar = new Map(); let jarDocs = [], jarLoaded = false;
+const subs = {};
+const stopSubs = () => { for (const k of Object.keys(subs)) { try { subs[k](); } catch {} delete subs[k]; } };
+
+/* ---------- tabs ---------- */
+const VIEWS = ['cookie', 'history', 'friends', 'group', 'submit', 'review'];
+let current = 'cookie';
+function show(v) {
+  if (!VIEWS.includes(v) || (v === 'review' && !isAdmin)) v = 'cookie';
+  current = v;
+  for (const x of VIEWS) { $('#v-' + x).hidden = x !== v; $('#t-' + x).setAttribute('aria-selected', x === v); }
+  if (v === 'friends') { refreshFriends(); loadFeed(); }
+}
+for (const b of $$('[role=tab]')) b.addEventListener('click', () => { try { history.replaceState(null, '', '#' + b.dataset.v); } catch {} show(b.dataset.v); });
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+/* ---------- the jar ---------- */
+function pool() {
+  if (F && !jarLoaded) return null;
+  if (jar.size) return [...jar].map(([id, text]) => ({ id, text }));
+  return STARTERS.map((text, i) => ({ id: 'classic-' + i, text }));
+}
+let bag = [], lastId = null;
+function drawFortune(p) {
+  const ids = new Set(p.map(x => x.id));
+  bag = bag.filter(id => ids.has(id));
+  if (!bag.length) {
+    bag = shuffle([...ids]);
+    const n = bag.length - 1;
+    if (n > 0 && bag[n] === lastId) [bag[0], bag[n]] = [bag[n], bag[0]];
+  }
+  lastId = bag.pop();
+  return p.find(x => x.id === lastId);
+}
+function renderCount(note) {
+  const el = $('#count');
+  if (note) { el.textContent = note; return; }
+  if (F && !jarLoaded) { el.textContent = 'Opening the fortune jar…'; return; }
+  el.textContent = jar.size ? `${jar.size} fortune${jar.size === 1 ? '' : 's'} in the jar, shuffled every time.` : `${STARTERS.length} classic fortunes in the jar, shuffled every time.`;
+}
+
+/* ---------- history store ---------- */
+const hist = {
+  items: [], cloud: false, uid: null, unsub: null,
+  start(uid) {
+    this.stop();
+    if (F && uid) {
+      this.cloud = true; this.uid = uid;
+      const local = ls.get('fc-history', []);
+      if (local.length) {
+        const b = F.writeBatch(db);
+        for (const e of local.slice(0, 450)) { const { id, ...d } = e; b.set(F.doc(db, 'users', uid, 'history', id || rid()), d); }
+        b.commit().then(() => ls.set('fc-history', [])).catch(() => {});
+      }
+      this.unsub = F.onSnapshot(F.query(F.collection(db, 'users', uid, 'history'), F.orderBy('at', 'desc'), F.limit(1000)),
+        s => { this.items = s.docs.map(d => ({ id: d.id, ...d.data() })); renderHistory(); },
+        () => { $('#histLede').textContent = 'Your saved fortunes could not be loaded right now.'; });
+    } else {
+      this.cloud = false; this.uid = null; this.items = ls.get('fc-history', []); renderHistory();
+    }
+  },
+  stop() { this.unsub && this.unsub(); this.unsub = null; },
+  saveLocal() { this.items = this.items.slice(0, 1000); ls.set('fc-history', this.items); renderHistory(); },
+  add(e) {
+    e = { ...e, at: Date.now(), fav: false };
+    if (this.cloud) {
+      const ref = F.doc(F.collection(db, 'users', this.uid, 'history')); e.id = ref.id;
+      const { id, ...data } = e; F.setDoc(ref, data).catch(() => toast('That fortune could not be saved.'));
+    } else { e.id = rid(); this.items.unshift(e); this.saveLocal(); }
+    return e;
+  },
+  find(id) { return this.items.find(x => x.id === id); },
+  setFav(id, fav) {
+    if (this.cloud) F.updateDoc(F.doc(db, 'users', this.uid, 'history', id), { fav }).catch(() => toast('Could not save that.'));
+    else { const e = this.find(id); if (e) { e.fav = fav; this.saveLocal(); } }
+  },
+  remove(id) {
+    const e = this.find(id); if (!e) return;
+    if (this.cloud) F.deleteDoc(F.doc(db, 'users', this.uid, 'history', id)).catch(() => toast('Could not delete that.'));
+    else { this.items = this.items.filter(x => x.id !== id); this.saveLocal(); }
+    toast('Fortune deleted.', () => this.restore(e));
+  },
+  restore(e) {
+    if (this.cloud) { const { id, ...d } = e; F.setDoc(F.doc(db, 'users', this.uid, 'history', id), d).catch(() => toast('Could not restore it.')); }
+    else { this.items.push(e); this.items.sort((a, b) => b.at - a.at); this.saveLocal(); }
+  },
+};
+
+/* ---------- solo cookie ---------- */
+let soloGolden = Math.random() < GOLD, soloEntry = null;
+const solo = new Cookie($('#soloCookie'), c => crackSolo(c));
+solo.setGolden(soloGolden); $('#goldTag').hidden = !soloGolden;
+if ('share' in navigator) $('#aShare').hidden = false;
+async function crackSolo(c) {
+  if (c.state !== 'whole') return;
+  const p = pool(), f = p && drawFortune(p);
+  const text = f ? f.text : 'The fortunes are still on their way. Try again in a moment.';
+  const lucky = luckyNums(), w = pickWord();
+  $('#soloHint').textContent = '';
+  soloEntry = f ? hist.add({ text, lucky, word: w, golden: soloGolden, source: 'solo' }) : null;
+  renderFavBtn($('#aFav'), soloEntry);
+  await c.crack({ text, lucky, word: wordAt(w) });
+  $('#soloHint').textContent = 'Tap the paper to turn it over.';
+  $('#soloActs').hidden = false;
+  $('#aAgain').focus({ preventScroll: true });
+}
+function renderFavBtn(btn, entry) {
+  const on = !!(entry && (hist.find(entry.id)?.fav ?? entry.fav));
+  btn.setAttribute('aria-pressed', on); btn.disabled = !entry;
+  btn.lastChild.textContent = on ? 'Favorited' : 'Favorite';
+}
+$('#aFlip').addEventListener('click', () => solo.flip());
+$('#aFav').addEventListener('click', () => { if (!soloEntry) return; const on = $('#aFav').getAttribute('aria-pressed') !== 'true'; soloEntry.fav = on; hist.setFav(soloEntry.id, on); renderFavBtn($('#aFav'), soloEntry); });
+$('#aCopy').addEventListener('click', () => copy(`${$('.ftext', solo.el).textContent}\nLucky numbers: ${$('.nums', solo.el).textContent}`, 'Fortune copied.'));
+$('#aShare').addEventListener('click', async () => { try { await navigator.share({ title: 'My fortune', text: `${$('.ftext', solo.el).textContent}\nLucky numbers: ${$('.nums', solo.el).textContent}`, url: siteURL() }); } catch {} });
+$('#aAgain').addEventListener('click', () => {
+  soloGolden = Math.random() < GOLD; solo.reset(soloGolden); $('#goldTag').hidden = !soloGolden;
+  $('#soloActs').hidden = true; $('#soloHint').textContent = 'Tap the cookie to crack it open.'; soloEntry = null;
+  solo.hit.focus({ preventScroll: true });
+});
+
+/* ---------- history view ---------- */
+let histFilter = 'all', histLimit = 40;
+for (const b of $$('.filters button')) b.addEventListener('click', () => {
+  histFilter = b.dataset.f; histLimit = 40;
+  for (const x of $$('.filters button')) x.setAttribute('aria-pressed', x === b);
+  renderHistory();
+});
+$('#histQ').addEventListener('input', () => { histLimit = 40; renderHistory(); });
+$('#histMore').addEventListener('click', () => { histLimit += 40; renderHistory(); });
+function streak(items) {
+  const days = new Set(items.map(e => dayKey(e.at))); const d = new Date(); let n = 0;
+  if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function fortuneItem(e, opts = {}) {
+  const meta = h('p', { class: 'hmeta' },
+    opts.who ? h('span', { class: 'who' }, opts.who) : null,
+    h('span', {}, fmtWhen(e.at)),
+    e.lucky ? h('span', {}, 'Lucky ' + e.lucky) : null,
+    e.golden ? h('span', { class: 'tag g' }, 'Golden') : null,
+    e.source === 'group' ? h('span', { class: 'tag' }, 'Group') : null,
+    opts.readOnly && e.fav ? h('span', { class: 'tag' }, 'Favorite') : null);
+  const main = h('div', {}, h('p', { class: 'htext' }, e.text), meta);
+  if (opts.readOnly) return h('li', {}, main);
+  const fav = h('button', { type: 'button', 'aria-pressed': String(!!e.fav), 'aria-label': e.fav ? 'Remove from favorites' : 'Add to favorites', 'data-k': e.id + ':fav', onclick: () => hist.setFav(e.id, !e.fav) }, STAR());
+  const cp = h('button', { type: 'button', 'data-k': e.id + ':copy', onclick: () => copy(`${e.text}\nLucky numbers: ${e.lucky || ''}`, 'Fortune copied.') }, 'Copy');
+  const del = h('button', { type: 'button', 'data-k': e.id + ':del', onclick: () => hist.remove(e.id) }, 'Delete');
+  return h('li', {}, main, h('div', { class: 'hacts' }, fav, cp, del));
+}
+function renderHistory() {
+  const items = hist.items;
+  $('#stOpened').textContent = items.length;
+  $('#stStreak').textContent = streak(items);
+  $('#stGold').textContent = items.filter(e => e.golden).length;
+  $('#stFav').textContent = items.filter(e => e.fav).length;
+  $('#histLede').textContent = hist.cloud
+    ? (user && !user.isAnonymous ? 'Every cookie you open is saved to your account, on every device.' : 'Every cookie you open is saved here. Sign in with Google to keep them on all your devices.')
+    : 'Every cookie you open is saved in this browser.';
+  const q = clean($('#histQ').value).toLowerCase();
+  const list = items.filter(e => (histFilter === 'all' || (histFilter === 'fav' && e.fav) || (histFilter === 'golden' && e.golden) || (histFilter === 'group' && e.source === 'group')) && (!q || String(e.text).toLowerCase().includes(q)));
+  const focusKey = document.activeElement?.dataset?.k;
+  const ul = $('#histList');
+  ul.replaceChildren(...list.slice(0, histLimit).map(e => fortuneItem(e)));
+  if (!list.length) ul.append(h('li', {}, h('p', { class: 'empty' }, items.length ? 'Nothing matches that.' : 'No fortunes yet. Crack a cookie and it will show up here.')));
+  $('#histMore').hidden = list.length <= histLimit;
+  if (focusKey) $(`[data-k="${CSS.escape(focusKey)}"]`, ul)?.focus({ preventScroll: true });
+  if (soloEntry) renderFavBtn($('#aFav'), soloEntry);
+  if (group.entry) renderFavBtn($('#gFav'), group.entry);
+}
+
+/* ---------- submissions ---------- */
+function counter(ta, out) { const f = () => { out.textContent = `${ta.value.length} / 160`; }; ta.addEventListener('input', f); f(); }
+counter($('#subText'), $('#subLen'));
+counter($('#addText'), $('#addLen'));
+$('#subForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('#subMsg'), text = clean($('#subText').value), name = clean($('#subName').value).slice(0, 40);
+  if (text.length < 3) { msg.textContent = 'Write a fortune first.'; return; }
+  if (!F) { msg.textContent = 'Sharing opens once this site is connected to its database.'; return; }
+  if (!user) { msg.textContent = 'Sign in with Google to share a fortune.'; return; }
+  if (Date.now() - ls.get('fc-last', 0) < 20000) { msg.textContent = 'Thanks! Give it a few seconds before sending another.'; return; }
+  const btn = $('#subBtn'); btn.disabled = true; msg.textContent = 'Sending…';
+  try {
+    await F.addDoc(F.collection(db, 'submissions'), { text, name, by: user.uid, at: F.serverTimestamp() });
+    ls.set('fc-last', Date.now());
+    $('#subText').value = ''; $('#subText').dispatchEvent(new Event('input'));
+    msg.textContent = 'Sent. It will start appearing in cookies once it is approved.';
+  } catch { msg.textContent = 'That did not go through. Please try again.'; }
+  finally { btn.disabled = false; }
+});
+
+/* ---------- review (owner) ---------- */
+const pendRows = new Map();
+function setAdmin(on) {
+  if (isAdmin === on) return;
+  isAdmin = on; $('#t-review').hidden = !on;
+  if (on) renderJar(); else { pendRows.forEach(el => el.remove()); pendRows.clear(); $('#pendN').hidden = true; }
+  show(location.hash.slice(1) || current);
+}
+function renderPending(s) {
+  const box = $('#pending'), want = new Map();
+  for (const d of s.docs) { const x = d.data(); if (typeof x.text === 'string') want.set(d.id, x); }
+  for (const [k, el] of pendRows) if (!want.has(k)) { el.remove(); pendRows.delete(k); }
+  box.querySelector('.empty')?.remove();
+  for (const [k, x] of want) {
+    if (pendRows.has(k)) continue;
+    const ta = h('textarea', { value: x.text, maxLength: 160, 'aria-label': 'Submitted fortune' });
+    const ok = h('button', { class: 'go', type: 'button' }, 'Approve');
+    const no = h('button', { class: 'ghost', type: 'button' }, 'Reject');
+    const when = x.at?.toDate ? fmtWhen(x.at.toDate().getTime()) : 'just now';
+    const el = h('div', { class: 'item' }, ta, h('div', { class: 'row' }, h('span', { class: 'meta' }, `${x.name ? 'From ' + x.name : 'No name given'} · ${when}`), h('span', {}, no, ' ', ok)));
+    ok.addEventListener('click', () => decide(k, ta.value, true, el));
+    no.addEventListener('click', () => decide(k, ta.value, false, el));
+    pendRows.set(k, el); box.append(el);
+  }
+  if (!pendRows.size) box.replaceChildren(h('p', { class: 'empty' }, 'Nothing waiting. New submissions show up here.'));
+  const b = $('#pendN'); b.hidden = !pendRows.size; b.textContent = pendRows.size;
+}
+async function decide(id, text, approve, el) {
+  text = clean(text);
+  if (approve && text.length < 3) { toast('That fortune is empty.'); return; }
+  for (const b of $$('button', el)) b.disabled = true;
+  try {
+    const b = F.writeBatch(db);
+    if (approve) b.set(F.doc(F.collection(db, 'fortunes')), { text, addedAt: F.serverTimestamp(), source: 'submitted' });
+    b.delete(F.doc(db, 'submissions', id));
+    await b.commit();
+    toast(approve ? 'Approved and added to the jar.' : 'Submission rejected.');
+  } catch { toast('Could not save that. Try again.'); for (const b of $$('button', el)) b.disabled = false; }
+}
+$('#addForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const ta = $('#addText'), text = clean(ta.value);
+  if (text.length < 3) { toast('Write a fortune first.'); return; }
+  try { await F.addDoc(F.collection(db, 'fortunes'), { text, addedAt: F.serverTimestamp(), source: 'owner' }); ta.value = ''; ta.dispatchEvent(new Event('input')); toast('Added to the jar.'); }
+  catch { toast('Could not add that. Try again.'); }
+});
+$('#seedBtn').addEventListener('click', async () => {
+  $('#seedBtn').disabled = true;
+  try { const b = F.writeBatch(db); for (const text of STARTERS) b.set(F.doc(F.collection(db, 'fortunes')), { text, addedAt: F.serverTimestamp(), source: 'classic' }); await b.commit(); toast('Added the classic fortunes.'); }
+  catch { toast('Could not add them. Try again.'); }
+  finally { $('#seedBtn').disabled = false; }
+});
+function renderJar() {
+  if (!isAdmin) return;
+  const q = clean($('#jarQ').value).toLowerCase();
+  $('#jarN').textContent = jarDocs.length;
+  $('#seedRow').hidden = !(jarLoaded && !jarDocs.length);
+  const list = jarDocs.filter(d => !q || d.data().text.toLowerCase().includes(q));
+  $('#jar').replaceChildren(...list.map(d => {
+    const x = d.data();
+    const del = h('button', { class: 'ghost', type: 'button' }, 'Remove');
+    del.addEventListener('click', async () => {
+      del.disabled = true;
+      try { await F.deleteDoc(F.doc(db, 'fortunes', d.id)); toast('Fortune removed.', () => F.setDoc(F.doc(db, 'fortunes', d.id), { ...x }).catch(() => toast('Could not restore it.'))); }
+      catch { del.disabled = false; toast('Could not remove that.'); }
+    });
+    return h('li', {}, h('span', {}, x.text), del);
+  }));
+  if (!list.length && jarDocs.length) $('#jar').append(h('li', {}, h('span', { class: 'empty' }, 'No matches.')));
+}
+$('#jarQ').addEventListener('input', renderJar);
+
+/* ---------- account ---------- */
+function renderAccount() {
+  const av = $('#acctAv'), lbl = $('#acctLbl');
+  const name = profile?.name || user?.displayName || '';
+  if (user && !user.isAnonymous) { lbl.textContent = name.split(' ')[0] || 'Account'; av.textContent = initials(name || user.email || '?'); av.style.setProperty('--c', `hsl(${hue(user.uid)} 52% 40%)`); }
+  else { lbl.textContent = F ? 'Sign in' : 'Offline'; av.textContent = profile?.name ? initials(profile.name) : '?'; av.style.removeProperty('--c'); }
+}
+function openAccount() {
+  const t = $('#acctTitle'), p = $('#acctText'), act = $('#acctAction');
+  $('#acctUid').hidden = !user; if (user) $('#acctUidV').textContent = user.uid;
+  act.hidden = false; act.onclick = null;
+  if (!F) { t.textContent = 'Offline preview'; p.textContent = 'This copy is not connected to its database yet, so your fortunes are saved only in this browser. Friends, group sessions and sharing turn on once it is connected.'; act.hidden = true; }
+  else if (!user || user.isAnonymous) {
+    t.textContent = user ? 'You are a guest' : 'Sign in';
+    p.textContent = user ? 'Your fortunes and friends are tied to this browser. Sign in with Google to keep them on every device.' : 'Sign in with Google to save fortunes, add friends and join group sessions.';
+    act.textContent = 'Sign in with Google'; act.onclick = () => { $('#acct').close(); googleSignIn(); };
+  } else {
+    t.textContent = profile?.name || user.displayName || 'Your account';
+    p.textContent = `Signed in with Google${user.email ? ' as ' + user.email : ''}.`;
+    act.textContent = 'Sign out'; act.onclick = async () => { $('#acct').close(); group.code && await leaveSession(true); A.signOut(auth); };
+  }
+  $('#acct').showModal();
+}
+$('#acctBtn').addEventListener('click', openAccount);
+$('#acctClose').addEventListener('click', () => $('#acct').close());
+async function googleSignIn() {
+  const prov = new A.GoogleAuthProvider();
+  try {
+    if (auth.currentUser?.isAnonymous) { await A.linkWithPopup(auth.currentUser, prov); await auth.currentUser.reload(); user = auth.currentUser; renderAccount(); renderHistory(); toast('Signed in. Your fortunes are kept on every device now.'); }
+    else await A.signInWithPopup(auth, prov);
+  } catch (e) {
+    if (e?.code === 'auth/credential-already-in-use') {
+      const cred = A.GoogleAuthProvider.credentialFromError(e);
+      const carry = hist.items.slice(0, 450);
+      try {
+        const r = await A.signInWithCredential(auth, cred);
+        if (carry.length) { const b = F.writeBatch(db); for (const it of carry) { const { id, ...d } = it; b.set(F.doc(db, 'users', r.user.uid, 'history', id), d); } await b.commit(); }
+        toast('Signed in. Your guest fortunes were added to your account.');
+      } catch { toast('Sign-in did not finish.'); }
+    } else if (e?.code === 'auth/unauthorized-domain') toast('This web address needs adding under Firebase Authentication settings.');
+    else if (e?.code !== 'auth/popup-closed-by-user' && e?.code !== 'auth/cancelled-popup-request') toast('Sign-in did not finish.');
+  }
+}
+
+/* ---------- profiles ---------- */
+const profCache = new Map();
+function getProfile(uid) {
+  if (!profCache.has(uid)) profCache.set(uid, F.getDoc(F.doc(db, 'users', uid)).then(s => s.exists() ? s.data() : null).catch(() => null));
+  return profCache.get(uid);
+}
+async function claimCode() {
+  for (let i = 0; i < 6; i++) { const c = randCode(6); try { await F.setDoc(F.doc(db, 'codes', c), { uid: user.uid }); return c; } catch {} }
+  throw new Error('no code');
+}
+async function saveName(raw, msgEl) {
+  const name = clean(raw).slice(0, 30);
+  if (!name) { msgEl && (msgEl.textContent = 'Type a name first.'); return false; }
+  try {
+    if (profile?.code) await F.updateDoc(F.doc(db, 'users', user.uid), { name });
+    else { const code = await claimCode(); await F.setDoc(F.doc(db, 'users', user.uid), { name, code, createdAt: Date.now() }); }
+    profCache.delete(user.uid); toast('Name saved.'); return true;
+  } catch { toast('Could not save your name. Try again.'); return false; }
+}
+function renderProfile() {
+  const name = profile?.name || '';
+  for (const id of ['#nameIn', '#gNameIn']) { const el = $(id); if (document.activeElement !== el) el.value = name || (user && !user.isAnonymous ? (user.displayName || '') : ''); }
+  $('#codeBox').hidden = !profile?.code;
+  if (profile?.code) $('#myCode').textContent = profile.code;
+  $('#gNameForm').hidden = !!profile?.name;
+  renderAccount();
+}
+$('#nameForm').addEventListener('submit', e => { e.preventDefault(); saveName($('#nameIn').value, $('#friendMsg')); });
+$('#gNameForm').addEventListener('submit', e => { e.preventDefault(); saveName($('#gNameIn').value, $('#gMsg')); });
+$('#copyCode').addEventListener('click', () => copy(profile.code, 'Friend code copied.'));
+$('#copyInvite').addEventListener('click', () => copy(`${siteURL()}?friend=${profile.code}`, 'Invite link copied.'));
+
+/* ---------- friends ---------- */
+let friendIds = [], friendRows = [], inbox = [];
+function gateHTML(el, text, withSignIn) {
+  el.replaceChildren(h('p', { style: 'margin:0' }, text));
+  if (withSignIn && F) el.append(h('div', { class: 'row left' }, h('button', { class: 'go', type: 'button', onclick: googleSignIn }, 'Sign in with Google')));
+}
+function renderSocialGates() {
+  const ready = !!(F && user);
+  $('#friendsMain').hidden = !ready; $('#friendsGate').hidden = ready;
+  $('#groupGate').hidden = ready;
+  if (!ready) {
+    const t = !F ? 'Friends turn on once this site is connected to its database.' : 'Sign in to add friends and see their fortunes.';
+    gateHTML($('#friendsGate'), t, !!F);
+    gateHTML($('#groupGate'), !F ? 'Group sessions turn on once this site is connected to its database.' : 'Sign in to start or join a group session.', !!F);
+    $('#groupJoin').hidden = true; $('#groupRoom').hidden = true;
+  } else renderGroup();
+}
+let friendsBusy = false;
+async function refreshFriends() {
+  if (!F || !user || friendsBusy) return;
+  friendsBusy = true;
+  try {
+    friendRows = await Promise.all(friendIds.map(async id => {
+      const p = await getProfile(id);
+      let mutual = false; try { mutual = (await F.getDoc(F.doc(db, 'users', id, 'friends', user.uid))).exists(); } catch {}
+      return { id, name: p?.name || 'Someone', mutual };
+    }));
+  } finally { friendsBusy = false; }
+  renderFriends();
+}
+function renderFriends() {
+  const ul = $('#friendList');
+  if (!friendRows.length) { ul.replaceChildren(h('li', {}, h('p', { class: 'empty' }, 'No friends yet. Share your code or add theirs.'))); return; }
+  ul.replaceChildren(...friendRows.sort((a, b) => a.name.localeCompare(b.name)).map(f => {
+    const sub = h('div', { class: 'sub', hidden: true });
+    const view = h('button', { class: 'ghost sm', type: 'button', disabled: !f.mutual }, 'View fortunes');
+    view.addEventListener('click', async () => {
+      if (!sub.hidden) { sub.hidden = true; view.textContent = 'View fortunes'; return; }
+      sub.hidden = false; view.textContent = 'Hide'; sub.replaceChildren(h('p', { class: 'empty' }, 'Loading…'));
+      try {
+        const s = await F.getDocs(F.query(F.collection(db, 'users', f.id, 'history'), F.orderBy('at', 'desc'), F.limit(20)));
+        const items = s.docs.map(d => ({ id: d.id, ...d.data() }));
+        sub.replaceChildren(items.length ? h('ul', { class: 'hlist' }, items.map(e => fortuneItem(e, { readOnly: true }))) : h('p', { class: 'empty' }, `${f.name} hasn't opened any cookies yet.`));
+      } catch { sub.replaceChildren(h('p', { class: 'empty' }, `You can see ${f.name}'s fortunes once they add you back.`)); }
+    });
+    const rm = h('button', { class: 'ghost sm', type: 'button' }, 'Remove');
+    rm.addEventListener('click', async () => { rm.disabled = true; try { await F.deleteDoc(F.doc(db, 'users', user.uid, 'friends', f.id)); toast(`Removed ${f.name}.`); } catch { rm.disabled = false; toast('Could not remove them.'); } });
+    return h('li', {}, h('div', { class: 'prow' }, h('div', { class: 'who' }, avatar(f.id, f.name), h('div', {}, h('b', {}, f.name), h('span', { class: 'meta' }, f.mutual ? 'Friends both ways' : 'Waiting for them to add you back'))), view, rm), sub);
+  }));
+}
+async function renderInbox() {
+  const pending = inbox.filter(x => !friendIds.includes(x.id));
+  for (const x of inbox) if (friendIds.includes(x.id)) F.deleteDoc(F.doc(db, 'users', user.uid, 'inbox', x.id)).catch(() => {});
+  $('#inboxCard').hidden = !pending.length;
+  $('#inboxN').hidden = !pending.length; $('#inboxN').textContent = pending.length;
+  const rows = await Promise.all(pending.map(async x => ({ ...x, name: (await getProfile(x.id))?.name || 'Someone' })));
+  $('#inboxList').replaceChildren(...rows.map(x => {
+    const add = h('button', { class: 'go', type: 'button' }, 'Add back');
+    add.addEventListener('click', async () => { add.disabled = true; await addFriendUid(x.id, x.name); });
+    const no = h('button', { class: 'ghost sm', type: 'button' }, 'Dismiss');
+    no.addEventListener('click', () => F.deleteDoc(F.doc(db, 'users', user.uid, 'inbox', x.id)).catch(() => {}));
+    return h('li', {}, h('div', { class: 'prow' }, h('div', { class: 'who' }, avatar(x.id, x.name), h('div', {}, h('b', {}, x.name), h('span', { class: 'meta' }, fmtWhen(x.at || Date.now())))), no, add));
+  }));
+}
+async function ensureName(where) {
+  if (profile?.name && profile?.code) return true;
+  const input = where === 'group' ? '#gNameIn' : '#nameIn';
+  toast('Pick a name first.'); $(input).focus(); return false;
+}
+async function addFriendUid(fid, name) {
+  try {
+    const b = F.writeBatch(db);
+    b.set(F.doc(db, 'users', user.uid, 'friends', fid), { addedAt: Date.now() });
+    b.set(F.doc(db, 'users', fid, 'inbox', user.uid), { at: Date.now() });
+    await b.commit();
+    toast(`Added ${name}. They can see your fortunes now.`);
+    return true;
+  } catch { toast('Could not add them. Try again.'); return false; }
+}
+$('#addFriendForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('#friendMsg'), code = normCode($('#friendCode').value);
+  msg.textContent = '';
+  if (!(await ensureName('friends'))) return;
+  if (code.length !== 6) { msg.textContent = 'Friend codes are 6 letters and numbers.'; return; }
+  if (code === profile.code) { msg.textContent = "That's your own code."; return; }
+  try {
+    const s = await F.getDoc(F.doc(db, 'codes', code));
+    if (!s.exists()) { msg.textContent = 'No one has that code. Check it and try again.'; return; }
+    const fid = s.data().uid;
+    if (friendIds.includes(fid)) { msg.textContent = "You've already added them."; return; }
+    const name = (await getProfile(fid))?.name || 'your friend';
+    if (await addFriendUid(fid, name)) { $('#friendCode').value = ''; msg.textContent = `Added ${name}. Ask them to add you back to see their fortunes.`; }
+  } catch { msg.textContent = 'Something went wrong. Try again.'; }
+});
+$('#refreshFriends').addEventListener('click', () => { profCache.clear(); refreshFriends(); loadFeed(); });
+let feedBusy = false;
+async function loadFeed() {
+  if (!F || !user || feedBusy) return;
+  feedBusy = true;
+  try {
+    if (friendRows.length !== friendIds.length) await refreshFriends();
+    const mutual = friendRows.filter(f => f.mutual);
+    const lists = await Promise.all(mutual.map(async f => {
+      try { const s = await F.getDocs(F.query(F.collection(db, 'users', f.id, 'history'), F.orderBy('at', 'desc'), F.limit(6))); return s.docs.map(d => ({ ...d.data(), id: d.id, who: f.name })); } catch { return []; }
+    }));
+    const all = lists.flat().sort((a, b) => b.at - a.at).slice(0, 30);
+    $('#feed').replaceChildren(...(all.length ? all.map(e => fortuneItem(e, { readOnly: true, who: e.who })) : [h('li', {}, h('p', { class: 'empty' }, mutual.length ? 'Your friends haven’t opened any cookies yet.' : 'Fortunes from friends who add you back show up here.'))]));
+  } finally { feedBusy = false; }
+}
+
+/* ---------- group sessions ---------- */
+const group = { code: null, session: null, members: new Map(), shown: null, revealed: 0, counting: false, seenMe: false, entry: null, wait: null };
+const gcookie = new Cookie($('#groupCookie'), c => { if (!c.flip()) toast(group.session?.host === user?.uid ? 'Press “Crack together” to start the round.' : 'Your cookie cracks when the host starts the round.'); });
+function stopSession() {
+  subs.session && subs.session(); subs.members && subs.members(); delete subs.session; delete subs.members;
+  clearTimeout(group.wait);
+  Object.assign(group, { code: null, session: null, members: new Map(), shown: null, revealed: 0, counting: false, seenMe: false, entry: null, wait: null });
+  try { sessionStorage.removeItem('fc-session'); } catch {}
+  gcookie.reset(false); $('#gActs').hidden = true;
+}
+$('#gCreate').addEventListener('click', async () => {
+  if (!(await ensureName('group'))) return;
+  const btn = $('#gCreate'); btn.disabled = true; $('#gMsg').textContent = '';
+  try {
+    for (let i = 0; i < 6; i++) {
+      const code = randCode(5), ref = F.doc(db, 'sessions', code);
+      if ((await F.getDoc(ref)).exists()) continue;
+      await F.setDoc(ref, { host: user.uid, hostName: profile.name, createdAt: Date.now(), status: 'lobby', round: 0 });
+      await joinSession(code); return;
+    }
+    $('#gMsg').textContent = 'Could not start a session. Try again.';
+  } catch { $('#gMsg').textContent = 'Could not start a session. Try again.'; }
+  finally { btn.disabled = false; }
+});
+$('#gJoinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!(await ensureName('group'))) return;
+  const code = normCode($('#gCode').value);
+  if (code.length !== 5) { $('#gMsg').textContent = 'Session codes are 5 letters and numbers.'; return; }
+  await joinSession(code);
+});
+async function joinSession(code) {
+  const msg = $('#gMsg'); msg.textContent = 'Joining…';
+  try {
+    const s = await F.getDoc(F.doc(db, 'sessions', code));
+    if (!s.exists()) { msg.textContent = 'No session with that code. Check it with the host.'; return; }
+    const ms = await F.getDocs(F.collection(db, 'sessions', code, 'members'));
+    if (ms.size >= 12 && !ms.docs.some(d => d.id === user.uid)) { msg.textContent = 'That session is full (12 people).'; return; }
+    await F.setDoc(F.doc(db, 'sessions', code, 'members', user.uid), { name: profile.name, joinedAt: Date.now() }, { merge: true });
+    msg.textContent = ''; $('#gCode').value = '';
+    enterSession(code);
+  } catch { msg.textContent = 'Could not join. Try again.'; }
+}
+function enterSession(code) {
+  stopSession();
+  group.code = code;
+  try { sessionStorage.setItem('fc-session', code); } catch {}
+  subs.session = F.onSnapshot(F.doc(db, 'sessions', code), s => {
+    if (!s.exists()) { const was = group.code; stopSession(); renderGroup(); if (was) $('#gMsg').textContent = 'That session has ended.'; return; }
+    group.session = s.data(); onGroupUpdate();
+  }, () => { stopSession(); renderGroup(); $('#gMsg').textContent = 'Lost the connection to the session.'; });
+  subs.members = F.onSnapshot(F.collection(db, 'sessions', code, 'members'), s => {
+    group.members = new Map(s.docs.map(d => [d.id, d.data()]));
+    if (group.members.has(user.uid)) group.seenMe = true;
+    else if (group.seenMe) {
+      const code = group.code; stopSession(); renderGroup();
+      F.getDoc(F.doc(db, 'sessions', code)).then(s => { $('#gMsg').textContent = s.exists() ? 'The host removed you from the session.' : 'That session has ended.'; }).catch(() => { $('#gMsg').textContent = 'You are no longer in that session.'; });
+      return;
+    }
+    onGroupUpdate();
+  }, () => {});
+  renderGroup();
+}
+function onGroupUpdate() {
+  const s = group.session; if (!s) return;
+  if (group.shown === null) { group.shown = s.round || 0; group.revealed = s.round || 0; }
+  const me = group.members.get(user.uid);
+  if (s.round > group.shown && !group.counting) {
+    if (me && me.round === s.round) { group.shown = s.round; runCountdown(me, s.round); }
+    else if (!group.wait) group.wait = setTimeout(() => { group.wait = null; if (group.shown < s.round && !group.counting) { group.shown = s.round; group.revealed = s.round; renderGroup(); } }, 4000);
+  }
+  renderGroup();
+}
+async function runCountdown(me, round) {
+  clearTimeout(group.wait); group.wait = null; group.counting = true;
+  $('#gActs').hidden = true;
+  if (gcookie.state !== 'whole') { gcookie.reset(!!me.golden); await sleep(reduce ? 0 : 700); } else gcookie.setGolden(!!me.golden);
+  renderGroup();
+  $('#groupCookie').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  for (const n of [3, 2, 1]) { gcookie.count(n); sound.play('tick'); await sleep(reduce ? 300 : 820); }
+  gcookie.count('');
+  const w = Number.isInteger(me.word) ? me.word : 0;
+  group.entry = hist.add({ text: me.fortune, lucky: me.lucky || '', word: w, golden: !!me.golden, source: 'group' });
+  renderFavBtn($('#gFav'), group.entry);
+  await gcookie.crack({ text: me.fortune, lucky: me.lucky || '', word: wordAt(w) });
+  group.counting = false; group.revealed = round; $('#gActs').hidden = false;
+  renderGroup();
+}
+async function startRound() {
+  const s = group.session; if (!s || s.host !== user.uid || group.counting) return;
+  const p = pool(); if (!p) { toast('The fortunes are still loading.'); return; }
+  const btn = $('#gStart'); btn.disabled = true;
+  try {
+    const round = (s.round || 0) + 1, order = shuffle(p), b = F.writeBatch(db);
+    [...group.members.keys()].forEach((id, i) => b.update(F.doc(db, 'sessions', group.code, 'members', id), { round, fortune: order[i % order.length].text, lucky: luckyNums(), word: pickWord(), golden: Math.random() < GOLD }));
+    b.update(F.doc(db, 'sessions', group.code), { status: 'round', round, startedAt: Date.now() });
+    await b.commit();
+  } catch { toast('Could not start the round. Try again.'); }
+  finally { btn.disabled = false; renderGroup(); }
+}
+$('#gStart').addEventListener('click', startRound);
+async function leaveSession(silent) {
+  const code = group.code, s = group.session; if (!code) return;
+  const host = s?.host === user.uid, ids = [...group.members.keys()];
+  stopSession(); renderGroup();
+  try {
+    if (host) { const b = F.writeBatch(db); b.delete(F.doc(db, 'sessions', code)); for (const id of ids) b.delete(F.doc(db, 'sessions', code, 'members', id)); await b.commit(); }
+    else await F.deleteDoc(F.doc(db, 'sessions', code, 'members', user.uid));
+  } catch {}
+  if (!silent) $('#gMsg').textContent = host ? 'You ended the session.' : 'You left the session.';
+}
+$('#gLeave').addEventListener('click', () => leaveSession(false));
+$('#gCopy').addEventListener('click', () => copy(`${siteURL()}?join=${group.code}`, 'Invite link copied.'));
+$('#gFlip').addEventListener('click', () => gcookie.flip());
+$('#gFav').addEventListener('click', () => { if (!group.entry) return; const on = $('#gFav').getAttribute('aria-pressed') !== 'true'; group.entry.fav = on; hist.setFav(group.entry.id, on); renderFavBtn($('#gFav'), group.entry); });
+function renderGroup() {
+  if (!F || !user) { renderSocialGates(); return; }
+  const inRoom = !!(group.code && group.session);
+  $('#groupGate').hidden = true;
+  $('#groupJoin').hidden = !!group.code; $('#groupRoom').hidden = !inRoom;
+  $('#gNameForm').hidden = !!profile?.name;
+  if (!inRoom) return;
+  const s = group.session, host = s.host === user.uid;
+  $('#gRoomCode').textContent = group.code;
+  const members = [...group.members].sort((a, b) => (a[1].joinedAt || 0) - (b[1].joinedAt || 0));
+  $('#gMembers').replaceChildren(...members.map(([id, m]) => {
+    const kick = host && id !== user.uid ? h('button', { type: 'button', 'aria-label': `Remove ${m.name || 'this person'}`, onclick: () => F.deleteDoc(F.doc(db, 'sessions', group.code, 'members', id)).catch(() => toast('Could not remove them.')) }, '×') : null;
+    return h('li', {}, avatar(id, m.name), h('span', {}, m.name || 'Someone'), id === s.host ? h('small', {}, 'HOST') : null, id === user.uid ? h('small', {}, 'YOU') : null, kick);
+  }));
+  $('#gStart').hidden = !host;
+  $('#gStart').textContent = s.round ? 'Another round' : 'Crack together';
+  $('#gStart').disabled = group.counting;
+  $('#gLeave').textContent = host ? 'End session' : 'Leave';
+  const n = group.members.size;
+  $('#gStatus').textContent = group.counting ? 'Here it comes…'
+    : host ? (s.round ? `Round ${s.round} is open. Start another whenever everyone's ready.` : `${n} ${n === 1 ? 'person' : 'people'} here. Share the code, then crack together.`)
+    : (s.round ? `Round ${s.round}. Waiting for ${s.hostName || 'the host'} to start the next one.` : `Waiting for ${s.hostName || 'the host'} to start.`);
+  const r = group.revealed;
+  const res = r ? members.filter(([, m]) => m.round === r && m.fortune) : [];
+  $('#gResTitle').hidden = !res.length;
+  $('#gResults').replaceChildren(...res.map(([id, m], i) => {
+    const li = h('li', { class: id === user.uid ? 'me' : '' }, h('div', { class: 'who' }, avatar(id, m.name), h('span', {}, m.name || 'Someone'), m.golden ? h('span', { class: 'tag g' }, 'Golden') : null), h('p', {}, m.fortune), h('div', { class: 'ln' }, 'LUCKY ' + (m.lucky || '')));
+    li.style.animationDelay = (i * 90) + 'ms'; return li;
+  }));
+}
+
+/* ---------- signed-in wiring ---------- */
+let paramsHandled = false;
+function handleParams() {
+  if (paramsHandled) return; paramsHandled = true;
+  const q = new URLSearchParams(location.search), fr = normCode(q.get('friend')), jn = normCode(q.get('join'));
+  if (!fr && !jn) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (jn) { $('#gCode').value = jn; history.replaceState(null, '', '#group'); show('group'); toast('Press Join to enter the session.'); $('#gCode').focus(); }
+  else if (fr) { $('#friendCode').value = fr; history.replaceState(null, '', '#friends'); show('friends'); toast('Press Add to add your friend.'); $('#friendCode').focus(); }
+}
+function setUser(u) {
+  stopSubs(); if (group.code) stopSession();
+  user = u; profile = null; friendIds = []; friendRows = []; inbox = []; profCache.clear();
+  setAdmin(false);
+  hist.start(u ? u.uid : null);
+  renderAccount(); renderSocialGates(); renderProfile();
+  if (!u) return;
+  subs.profile = F.onSnapshot(F.doc(db, 'users', u.uid), s => { profile = s.exists() ? s.data() : null; renderProfile(); renderGroup(); }, () => {});
+  subs.friends = F.onSnapshot(F.collection(db, 'users', u.uid, 'friends'), s => { friendIds = s.docs.map(d => d.id); renderInbox(); if (current === 'friends' || friendRows.length) refreshFriends(); else renderFriends(); }, () => {});
+  subs.inbox = F.onSnapshot(F.collection(db, 'users', u.uid, 'inbox'), s => { inbox = s.docs.map(d => ({ id: d.id, ...d.data() })); renderInbox(); }, () => {});
+  subs.admin = F.onSnapshot(F.query(F.collection(db, 'submissions'), F.orderBy('at', 'asc')), s => { setAdmin(true); renderPending(s); }, () => setAdmin(false));
+  let saved = null; try { saved = sessionStorage.getItem('fc-session'); } catch {}
+  if (saved) F.getDoc(F.doc(db, 'sessions', saved, 'members', u.uid)).then(s => { if (s.exists()) enterSession(saved); else sessionStorage.removeItem('fc-session'); }).catch(() => {});
+  handleParams();
+}
+
+/* ---------- boot ---------- */
+show(location.hash.slice(1));
+const configured = !/^PASTE/.test(CONFIG.apiKey) && !/^PASTE/.test(CONFIG.appId);
+(async () => {
+  if (configured) {
+    try {
+      const B = `https://www.gstatic.com/firebasejs/${FB_VERSION}/`;
+      const [app, fs, au] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-firestore.js'), import(B + 'firebase-auth.js')]);
+      const a = app.initializeApp(CONFIG); F = fs; A = au; db = fs.getFirestore(a); auth = au.getAuth(a);
+    } catch (e) { console.warn('Firebase did not load', e); F = A = db = auth = null; }
+  }
+  if (!F) { renderCount(); hist.start(null); renderAccount(); renderSocialGates(); $('#footNote').textContent = 'Offline preview: fortunes are saved in this browser only.'; return; }
+  renderCount();
+  const t = setTimeout(() => { if (!jarLoaded) renderCount('Can’t reach the fortune jar yet. It will keep trying.'); }, 10000);
+  F.onSnapshot(F.query(F.collection(db, 'fortunes'), F.orderBy('addedAt', 'desc')), s => {
+    jarDocs = s.docs.filter(d => typeof d.data().text === 'string');
+    jar.clear(); for (const d of jarDocs) jar.set(d.id, d.data().text);
+    jarLoaded = true; clearTimeout(t); renderCount(); renderJar();
+  }, () => { jarLoaded = true; clearTimeout(t); renderCount('The shared jar is unavailable right now, so these are classic fortunes.'); });
+  A.onAuthStateChanged(auth, async u => {
+    if (!u) { try { await A.signInAnonymously(auth); return; } catch { /* guest accounts off: Google sign-in only */ } }
+    setUser(u || null);
+  });
+})();
+</script>
+</body>
+</html>

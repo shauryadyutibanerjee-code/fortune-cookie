@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Replace with the user ID shown in the site's account menu after you sign in.
+    function isOwner() { return me('PASTE_YOUR_UID_HERE'); }
+
+    // The fortune jar: everyone reads, only the owner changes it.
+    match /fortunes/{id} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // Suggestions from visitors: anyone signed in (guests included) can send one in the expected shape.
+    match /submissions/{id} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['text', 'name', 'by', 'at'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 3
+        && request.resource.data.text.size() <= 160
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.at == request.time;
+      allow read, update, delete: if isOwner();
+    }
+
+    // Friend codes point to a user. They can be looked up one at a time, never listed.
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn() && code.size() == 6 && request.resource.data.uid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /users/{uid} {
+      // Profile: name and friend code.
+      allow read: if signedIn();
+      allow create, update: if me(uid)
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 30;
+      allow delete: if me(uid);
+
+      // Opened fortunes: the owner, plus anyone the owner has added as a friend.
+      match /history/{hid} {
+        allow read: if me(uid) || (signedIn() && exists(/databases/$(database)/documents/users/$(uid)/friends/$(request.auth.uid)));
+        allow write: if me(uid);
+      }
+
+      // Who this user has added. The added person may read their own entry, to see if it is mutual.
+      match /friends/{fid} {
+        allow read: if me(uid) || me(fid);
+        allow write: if me(uid);
+      }
+
+      // "Added you" notices: written by the person adding, read and cleared by the person added.
+      match /inbox/{fromUid} {
+        allow read, delete: if me(uid);
+        allow create, update: if me(fromUid);
+      }
+    }
+
+    // Group sessions: anyone signed in who knows the code can join. Only the host runs or ends it.
+    match /sessions/{sid} {
+      allow get: if signedIn();
+      allow create: if signedIn() && sid.size() == 5 && request.resource.data.host == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.host == request.auth.uid;
+
+      match /members/{mid} {
+        function isHost() { return signedIn() && get(/databases/$(database)/documents/sessions/$(sid)).data.host == request.auth.uid; }
+        allow read: if signedIn();
+        allow create: if me(mid) && exists(/databases/$(database)/documents/sessions/$(sid));
+        allow update: if me(mid) || isHost();
+        allow delete: if me(mid) || isHost() || !exists(/databases/$(database)/documents/sessions/$(sid));
+      }
+    }
+  }
+}
