@@ -479,7 +479,6 @@ dialog::backdrop{background:rgba(20,0,3,.55)}
 <dialog id="acct"><div class="dlg">
   <h3 id="acctTitle">Your account</h3>
   <p id="acctText"></p>
-  <p class="meta" id="acctUid" hidden>Your user ID: <code id="acctUidV"></code><br>You only need this once, to make your account the site owner.</p>
   <div class="row"><button class="ghost" type="button" id="acctClose">Close</button><button class="go" type="button" id="acctAction" hidden></button></div>
 </div></dialog>
 <div id="toast" role="status" hidden><span id="toastT"></span><button id="toastB" type="button" hidden>Undo</button></div>
@@ -1105,7 +1104,6 @@ function renderAccount() {
 }
 function openAccount() {
   const t = $('#acctTitle'), p = $('#acctText'), act = $('#acctAction');
-  $('#acctUid').hidden = !user; if (user) $('#acctUidV').textContent = user.uid;
   act.hidden = false; act.onclick = null;
   if (!F) { t.textContent = 'Offline preview'; p.textContent = 'This copy is not connected to its database yet, so your fortunes are saved only in this browser. Friends, group sessions and sharing turn on once it is connected.'; act.hidden = true; }
   else if (!user || user.isAnonymous) {
