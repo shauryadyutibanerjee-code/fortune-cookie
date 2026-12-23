@@ -8,11 +8,11 @@ service cloud.firestore {
     // Replace with the user ID shown in the site's account menu after you sign in.
     function isOwner() { return me('PASTE_YOUR_UID_HERE'); }
 
-    // The fortune jar: everyone reads, only the owner changes it.
-    match /fortunes/{id} {
-      allow read: if true;
-      allow write: if isOwner();
-    }
+    // The four jars (fronts and backs, normal and golden): everyone reads, only the owner changes them.
+    match /fortunes/{id} { allow read: if true; allow write: if isOwner(); }
+    match /fortunesGold/{id} { allow read: if true; allow write: if isOwner(); }
+    match /phrases/{id} { allow read: if true; allow write: if isOwner(); }
+    match /phrasesGold/{id} { allow read: if true; allow write: if isOwner(); }
 
     // Suggestions from visitors: anyone signed in (guests included) can send one in the expected shape.
     match /submissions/{id} {

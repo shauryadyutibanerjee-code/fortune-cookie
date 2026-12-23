@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fortune cookie</title>
+<title>Fortune Fright</title>
 <meta name="description" content="Crack open a fortune cookie, keep the fortunes you get, share them with friends and open cookies together in group sessions.">
 <meta name="theme-color" content="#7c0a14">
-<meta name="claude:search" content="A fortune cookie website on a lacquer-red page with paper lanterns: tap a textured cookie on a plate and it cracks open to reveal a paper fortune with lucky numbers and a Learn Chinese word on the back. It keeps a history of your fortunes with favorites and streaks, and has tabs for friends, group cookie-opening sessions and suggesting new fortunes. Also known as a fortune generator or virtual fortune cookie.">
+<meta name="claude:search" content="A fortune cookie website on a lacquer-red page with paper lanterns: tap a textured cookie on a plate and it cracks open to reveal a paper fortune with lucky numbers and a phrase in another language on the back. It keeps a history of your fortunes with favorites and streaks, and has tabs for friends, group cookie-opening sessions and suggesting new fortunes. Also known as Fortune Fright, a fortune generator or virtual fortune cookie.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 6 6 8 4 26c-2 14 12 24 27 22-3-8-2-24 1-34Zm0 0c8-8 26-6 28 12 2 14-12 24-27 22 3-8 2-24-1-34Z' fill='%23eaa94c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap&text=你好谢朋友幸运快乐月亮茶猫书梦想勇气家时间水山星微笑饺子学习明天" rel="stylesheet">
 <style>
 :root{--red:#b3121f;--ink:#fff6ec;--soft:#ffd9cf;--gold:#f5b62e;--card:#fffaf3;--cink:#2a1712;--line:#ecd9c6;--field:#fff;--bar:rgba(60,3,8,.62);--paper:#fffdf6}
 @media (prefers-color-scheme:dark){:root{--card:#3a1216;--cink:#fbeee2;--line:#5a2228;--field:#2a0d10;--soft:#e9b9b0;--bar:rgba(18,3,5,.72)}}
@@ -76,30 +75,28 @@ button:disabled{opacity:.55;cursor:default}
       <feComposite in="m" in2="SourceAlpha" operator="in"/>
     </filter>
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
-    <clipPath id="clipBody"><path d="M200 80C178 58 132 44 90 50C52 58 26 92 24 130C22 160 34 186 54 196C74 206 98 200 118 188C146 172 176 170 200 198C224 170 254 172 282 188C302 200 326 206 346 196C366 186 378 160 376 130C374 92 348 58 310 50C268 44 222 58 200 80Z"/></clipPath>
-    <clipPath id="clipL"><polygon points="-40,-40 200,-40 200,40 200,80 196,100 205,118 194,138 205,158 197,178 201,196 200,214 201,300 -40,300"/></clipPath>
-    <clipPath id="clipR"><polygon points="440,-40 200,-40 200,40 200,80 196,100 205,118 194,138 205,158 197,178 201,196 200,214 201,300 440,300"/></clipPath>
+    <clipPath id="clipBody"><path d="M60 196C40 150 70 80 140 50C200 22 290 24 340 62C380 92 392 150 372 196C356 228 320 244 286 240C272 240 264 236 258 232C236 214 200 206 176 212C140 216 96 212 60 196Z"/></clipPath>
+    <clipPath id="clipL"><polygon points="-40,-40 228,-40 228,24 223,44 233,64 225,82 227,96 219,118 229,140 217,162 227,184 215,204 222,222 220,270 -40,300"/></clipPath>
+    <clipPath id="clipR"><polygon points="440,-40 228,-40 228,24 223,44 233,64 225,82 227,96 219,118 229,140 217,162 227,184 215,204 222,222 220,270 440,300"/></clipPath>
+    <linearGradient id="gFold" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#7e420f"/><stop offset=".5" stop-color="#a5611c"/><stop offset="1" stop-color="#d0903a"/></linearGradient>
     <g id="cookieArt">
       <g filter="url(#tex)">
-        <path d="M200 80C178 58 132 44 90 50C52 58 26 92 24 130C22 160 34 186 54 196C74 206 98 200 118 188C146 172 176 170 200 198C224 170 254 172 282 188C302 200 326 206 346 196C366 186 378 160 376 130C374 92 348 58 310 50C268 44 222 58 200 80Z" fill="url(#gBody)"/>
+        <path d="M60 196C40 150 70 80 140 50C200 22 290 24 340 62C380 92 392 150 372 196C356 228 320 244 286 240C272 240 264 236 258 232C236 214 200 206 176 212C140 216 96 212 60 196Z" fill="url(#gBody)"/>
         <g clip-path="url(#clipBody)">
-          <path d="M200 80C178 58 132 44 90 50C52 58 26 92 24 130C22 160 34 186 54 196C74 206 98 200 118 188C146 172 176 170 200 198C224 170 254 172 282 188C302 200 326 206 346 196C366 186 378 160 376 130C374 92 348 58 310 50C268 44 222 58 200 80Z" fill="url(#gToast)"/>
-          <ellipse cx="104" cy="100" rx="74" ry="40" fill="url(#gLobe)" transform="rotate(-14 104 100)"/>
-          <ellipse cx="296" cy="100" rx="74" ry="40" fill="url(#gLobe)" transform="rotate(14 296 100)"/>
-          <ellipse cx="88" cy="168" rx="46" ry="20" fill="#9a5514" opacity=".22" filter="url(#soft)" transform="rotate(16 88 168)"/>
-          <ellipse cx="312" cy="168" rx="46" ry="20" fill="#9a5514" opacity=".22" filter="url(#soft)" transform="rotate(-16 312 168)"/>
-          <path d="M200 80C178 58 132 44 90 50C52 58 26 92 24 130C22 160 34 186 54 196C74 206 98 200 118 188C146 172 176 170 200 198C224 170 254 172 282 188C302 200 326 206 346 196C366 186 378 160 376 130C374 92 348 58 310 50C268 44 222 58 200 80Z" fill="none" stroke="#9a5514" stroke-width="14" opacity=".32" filter="url(#soft)"/>
-          <path d="M198 190C170 152 120 128 58 126" fill="none" stroke="#94500f" stroke-width="9" opacity=".42" filter="url(#soft)"/>
-          <path d="M202 190C230 152 280 128 342 126" fill="none" stroke="#94500f" stroke-width="9" opacity=".42" filter="url(#soft)"/>
-          <path d="M193 180C166 145 118 121 62 117" fill="none" stroke="#ffe6ad" stroke-width="3" stroke-linecap="round" opacity=".6"/>
-          <path d="M207 180C234 145 282 121 338 117" fill="none" stroke="#ffe6ad" stroke-width="3" stroke-linecap="round" opacity=".48"/>
-          <ellipse cx="200" cy="186" rx="18" ry="11" fill="#f6c870" opacity=".55"/>
-          <path d="M200 80C180 98 178 132 199 158C220 132 218 98 200 80Z" fill="url(#gPocket)"/>
-          <path d="M197 88C185 104 184 130 197 152" fill="none" stroke="#f6c66c" stroke-width="2.2" opacity=".6"/>
+          <path d="M60 196C40 150 70 80 140 50C200 22 290 24 340 62C380 92 392 150 372 196C356 228 320 244 286 240C272 240 264 236 258 232C236 214 200 206 176 212C140 216 96 212 60 196Z" fill="url(#gToast)"/>
+          <ellipse cx="300" cy="98" rx="74" ry="46" fill="url(#gLobe)" transform="rotate(20 300 98)"/>
+          <ellipse cx="118" cy="118" rx="60" ry="40" fill="url(#gLobe)" transform="rotate(-25 118 118)"/>
+          <ellipse cx="322" cy="212" rx="62" ry="22" fill="#9a5514" opacity=".24" filter="url(#soft)" transform="rotate(-15 322 212)"/>
+          <ellipse cx="122" cy="198" rx="62" ry="15" fill="#9a5514" opacity=".2" filter="url(#soft)"/>
+          <path d="M60 196C40 150 70 80 140 50C200 22 290 24 340 62C380 92 392 150 372 196C356 228 320 244 286 240C272 240 264 236 258 232C236 214 200 206 176 212C140 216 96 212 60 196Z" fill="none" stroke="#9a5514" stroke-width="14" opacity=".3" filter="url(#soft)"/>
+          <path d="M226 92C258 140 250 196 258 232C236 214 200 206 176 212C164 170 186 124 226 92Z" fill="url(#gFold)"/>
+          <path d="M231 98C194 126 172 170 184 210" fill="none" stroke="#5e300a" stroke-width="10" opacity=".45" filter="url(#soft)"/>
+          <path d="M222 94C184 124 162 170 173 209" fill="none" stroke="#ffe3a2" stroke-width="3.2" stroke-linecap="round" opacity=".65"/>
+          <path d="M231 95C258 140 252 194 260 228" fill="none" stroke="#f7cf82" stroke-width="3" stroke-linecap="round" opacity=".42"/>
+          <path d="M216 92C223 82 236 82 240 90C234 100 224 104 216 92Z" fill="#3f1d05" opacity=".75"/>
+          <path d="M92 82C146 44 228 34 302 46" fill="none" stroke="#fff4d2" stroke-width="5" stroke-linecap="round" opacity=".6"/>
           <g id="specks" fill="#8a4810"></g>
         </g>
-        <path d="M190 76C168 56 128 48 92 54" fill="none" stroke="#fff4d2" stroke-width="4" stroke-linecap="round" opacity=".7"/>
-        <path d="M210 76C232 56 272 48 308 54" fill="none" stroke="#fff4d2" stroke-width="3.5" stroke-linecap="round" opacity=".5"/>
       </g>
     </g>
     <g id="plateArt">
@@ -131,7 +128,7 @@ nav button[aria-selected=true]{background:var(--ink);color:#8e0d18}
 @media (max-width:520px){#acctLbl{display:none}.acctbtn{padding:0 6px}.brand{font-size:21px}.brand svg{width:28px}}
 </style>
 <header id="top"><div class="wrap bar">
-  <a class="brand" href="#cookie"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 6 6 8 4 26c-2 14 12 24 27 22-3-8-2-24 1-34Zm0 0c8-8 26-6 28 12 2 14-12 24-27 22 3-8 2-24-1-34Z" fill="#eaa94c"/></svg>Fortune cookie</a>
+  <a class="brand" href="#cookie"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 6 6 8 4 26c-2 14 12 24 27 22-3-8-2-24 1-34Zm0 0c8-8 26-6 28 12 2 14-12 24-27 22 3-8 2-24-1-34Z" fill="#eaa94c"/></svg>Fortune Fright</a>
   <nav role="tablist" aria-label="Sections">
     <button role="tab" id="t-cookie" data-v="cookie" aria-selected="true">Cookie</button>
     <button role="tab" id="t-history" data-v="history" aria-selected="false">My fortunes</button>
@@ -153,7 +150,7 @@ nav button[aria-selected=true]{background:var(--ink);color:#8e0d18}
 .plate{position:absolute;left:0;bottom:0;width:100%;height:auto;overflow:visible}
 .cshadow{transform-origin:200px 56px;transition:transform .8s,opacity .8s}
 .open .cshadow{transform:scaleX(1.55);opacity:.18}
-.cookie{position:absolute;left:10%;width:80%;top:29%;aspect-ratio:400/260;animation:float 3.6s ease-in-out infinite;pointer-events:none}
+.cookie{position:absolute;left:10%;width:80%;top:18.5%;aspect-ratio:400/260;animation:float 3.6s ease-in-out infinite;pointer-events:none}
 .cookie *,.plate{pointer-events:none}
 .cookie.drop{animation:drop .75s cubic-bezier(.3,1.35,.55,1) both,float 3.6s .75s ease-in-out infinite}
 .cstage:not(.open):not(.cracking):hover .cookie{animation:wig .55s ease-in-out}
@@ -163,22 +160,24 @@ nav button[aria-selected=true]{background:var(--ink);color:#8e0d18}
 @keyframes wig{25%{transform:rotate(-3.5deg)}75%{transform:rotate(3.5deg)}}
 @keyframes shake{0%,100%{transform:none}20%{transform:translate(-3px,1px) rotate(-1.5deg)}40%{transform:translate(3px,-1px) rotate(1.5deg)}60%{transform:translate(-2px,0) rotate(-1deg)}80%{transform:translate(2px,1px) rotate(1deg)}}
 @keyframes drop{0%{transform:translateY(-90%) rotate(-10deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
-.half{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform;transform-origin:50% 82%;transition:transform 1s cubic-bezier(.16,.9,.24,1.04)}
+.half{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform;transform-origin:58% 86%;transition:transform 1s cubic-bezier(.16,.9,.24,1.04)}
 .open .hl{transform:translate(-25%,9%) rotate(-27deg)}
 .open .hr{transform:translate(25%,9%) rotate(27deg)}
 @media (max-width:600px){.open .hl{transform:translate(-13%,10%) rotate(-24deg)}.open .hr{transform:translate(13%,10%) rotate(24deg)}}
 .crk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.crk polyline{fill:none;stroke:#4a2406;stroke-width:2.6;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240}
+.crk polyline{fill:none;stroke:#4a2406;stroke-width:2.6;stroke-linejoin:round;stroke-dasharray:300;stroke-dashoffset:300}
 .cracking .crk polyline{transition:stroke-dashoffset .3s ease-in;stroke-dashoffset:0}
 .open .crk{opacity:0;transition:opacity .15s}
-.golden .half{filter:saturate(1.55) brightness(1.13) sepia(.12) drop-shadow(0 0 14px rgba(255,214,110,.8))}
+.golden .half{filter:saturate(1.55) brightness(1.13) sepia(.12)}
+.golden .cookie::before{content:"";position:absolute;inset:-4% 2% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,110,.6),rgba(255,214,110,0));z-index:-1;transition:opacity .5s}
+.open .cookie::before{opacity:0}
 .sparkles{position:absolute;inset:-6%;pointer-events:none;display:none}
 .golden .sparkles{display:block}
 .sparkles i{position:absolute;width:12px;height:12px;background:#fff6c8;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:twinkle 1.8s ease-in-out infinite}
 .sparkles i:nth-child(1){left:12%;top:18%}.sparkles i:nth-child(2){left:82%;top:12%;animation-delay:.4s}.sparkles i:nth-child(3){left:90%;top:58%;animation-delay:.9s;width:9px;height:9px}.sparkles i:nth-child(4){left:4%;top:62%;animation-delay:1.3s;width:9px;height:9px}.sparkles i:nth-child(5){left:50%;top:0;animation-delay:.7s}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
 .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.hit{position:absolute;left:10%;width:80%;top:27%;height:58%;border-radius:45%;z-index:3;padding:0}
+.hit{position:absolute;left:10%;width:80%;top:22%;height:62%;border-radius:45%;z-index:3;padding:0}
 .hit:disabled{opacity:1;cursor:default}
 .slip{position:absolute;left:50%;top:13%;width:min(88%,440px);z-index:4;visibility:hidden;perspective:900px;transform:translateX(-50%);cursor:pointer}
 .open .slip{visibility:visible;animation:emerge .95s .22s cubic-bezier(.2,.9,.25,1) both}
@@ -192,9 +191,15 @@ nav button[aria-selected=true]{background:var(--ink);color:#8e0d18}
 .lucky{margin:12px 0 0;padding-top:9px;border-top:1px dashed #d9b9a6;font-size:13px;color:#a3121e;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .nums{font-weight:700;letter-spacing:.06em;word-spacing:.25em}
 .lc{font-size:12px;color:#a3121e;font-weight:700}
-.hz{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:clamp(30px,6vw,40px);line-height:1.1;color:#2a1712}
-.py{font-style:italic;color:#6b4a3a}
-.en{font-size:14px}
+.ph{font-family:"Young Serif",Georgia,"Noto Serif",serif;font-size:clamp(24px,5vw,34px);line-height:1.15;color:#2a1712;overflow-wrap:anywhere}
+.say{font-style:italic;color:#6b4a3a;font-size:14px}
+.means{font-size:14px}
+.byline{display:none;margin:0 0 8px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em;color:#ffe08f}
+.cstage.user .face{color:#fff4e6;box-shadow:0 14px 28px rgb(0 0 0/.45),inset 0 0 0 5px #d4162c,inset 0 0 0 6px rgba(255,224,170,.55);
+  background:linear-gradient(90deg,rgba(0,0,0,.14),transparent 6%,transparent 94%,rgba(0,0,0,.14)),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),#d4162c}
+.cstage.user .byline{display:block}
+.cstage.user .lucky{color:#ffe08f;border-top-color:rgba(255,224,190,.5)}
+.cstage.user .lc{color:#ffe08f}.cstage.user .ph{color:#fff}.cstage.user .say{color:#ffd9cc}
 .countdown{position:absolute;inset:0 0 auto;height:34%;display:grid;place-items:center;z-index:5;pointer-events:none;font:400 clamp(80px,18vw,150px)/1 "Young Serif",Georgia,serif;color:var(--ink);text-shadow:0 6px 30px rgba(0,0,0,.45)}
 .countdown.pop{animation:pop .8s ease-out both}
 @keyframes pop{0%{transform:scale(1.8);opacity:0}18%{transform:scale(1);opacity:1}72%{transform:scale(.96);opacity:1}100%{transform:scale(.8);opacity:0}}
@@ -348,6 +353,9 @@ code{overflow-wrap:anywhere;background:rgba(127,90,60,.15);padding:2px 6px;borde
 .results{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
 .results li{background:var(--paper);color:#2a1712;padding:16px 18px;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:deal .6s cubic-bezier(.2,.9,.3,1.2) both}
 .results li.me{outline:3px solid var(--gold)}
+.results li.user{background:#d4162c;color:#fff4e6}
+.results li.user .ln,.results .by{color:#ffe08f}
+.results .by{font:700 11px Figtree,sans-serif;letter-spacing:.06em;margin:-2px 0 6px}
 .results .who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px}
 .results .who .av{width:26px;height:26px;font-size:11px}
 .results p{margin:0;font-family:"Young Serif",Georgia,serif;font-size:17px;line-height:1.35}
@@ -398,10 +406,13 @@ code{overflow-wrap:anywhere;background:rgba(127,90,60,.15);padding:2px 6px;borde
 .flist li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
 .flist li span{flex:1}
 .flist button{min-height:40px;padding:0 14px}
+.flist small{display:block;opacity:.75}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.jn{opacity:.7;font-weight:400}
 </style>
 <section id="v-submit" class="panel" hidden><div class="wrap">
   <h2>Share a fortune</h2>
-  <p class="lede">Write a fortune for someone else to find. Each one is reviewed before it goes into the jar, so it may take a little while to turn up in a cookie.</p>
+  <p class="lede">Write a fortune for someone else to find. Each one is reviewed before it goes into the jar, so it may take a little while to turn up in a cookie. Approved fortunes are printed on red paper marked “Created by a user”.</p>
   <form id="subForm" class="card" novalidate>
     <label for="subText">Your fortune</label>
     <textarea id="subText" maxlength="160" placeholder="A small kindness today will come back to you twice."></textarea>
@@ -415,19 +426,34 @@ code{overflow-wrap:anywhere;background:rgba(127,90,60,.15);padding:2px 6px;borde
 
 <section id="v-review" class="panel" hidden><div class="wrap">
   <h2>Review fortunes</h2>
-  <p class="lede">Edit a submission if it needs a tweak, then approve it into the jar or reject it. Only the owner sees this tab.</p>
-  <div class="card"><h3>Pending submissions</h3><div id="pending"><p class="empty">Loading…</p></div></div>
-  <form class="card" id="addForm" novalidate>
-    <h3>Add a fortune directly</h3>
-    <label for="addText" class="meta" style="font-weight:400">Goes straight into the jar.</label>
-    <textarea id="addText" maxlength="160"></textarea>
-    <div class="row"><span class="meta" id="addLen">0 / 160</span><button class="go" type="submit">Add to jar</button></div>
-  </form>
+  <p class="lede">Approve visitors’ fortunes into a jar, and manage all four jars. Only the owner sees this tab.</p>
+  <div class="card"><h3>Pending submissions</h3><p class="meta">Approved fortunes print on red paper marked “Created by a user”. Edit the wording first if it needs a tweak.</p><div id="pending"><p class="empty">Loading…</p></div></div>
   <div class="card">
-    <h3>In the jar (<span id="jarN">0</span>)</h3>
-    <div class="row" id="seedRow" hidden><span>The jar is empty, so visitors get the 20 classic fortunes. Copy those in so you can edit them?</span><button class="go" type="button" id="seedBtn">Add classic fortunes</button></div>
-    <label for="jarQ" class="meta" style="font-weight:400;margin-top:12px">Search</label>
-    <input type="search" id="jarQ" placeholder="Filter fortunes">
+    <h3>The jars</h3>
+    <p class="meta">Normal cookies draw from the normal jars, golden cookies from the golden ones. The front is the fortune, the back is a phrase in another language.</p>
+    <div class="filters" id="jarTabs" role="group" aria-label="Choose a jar" style="margin-top:12px">
+      <button type="button" data-j="fortunes" aria-pressed="true">Front · Normal <span class="jn"></span></button>
+      <button type="button" data-j="fortunesGold" aria-pressed="false">Front · Golden <span class="jn"></span></button>
+      <button type="button" data-j="phrases" aria-pressed="false">Back · Normal <span class="jn"></span></button>
+      <button type="button" data-j="phrasesGold" aria-pressed="false">Back · Golden <span class="jn"></span></button>
+    </div>
+    <form id="jarForm" novalidate>
+      <div id="frontFields">
+        <label for="jText">New fortune</label>
+        <textarea id="jText" maxlength="160"></textarea>
+        <div class="row" style="margin-top:6px"><span class="meta" id="jLen">0 / 160</span></div>
+      </div>
+      <div id="backFields" class="bgrid" hidden>
+        <div><label for="jLang">Language</label><input id="jLang" type="text" maxlength="30" placeholder="Spanish"></div>
+        <div><label for="jPhrase">Phrase</label><input id="jPhrase" type="text" maxlength="80" placeholder="Buena suerte"></div>
+        <div><label for="jSay">How to say it <span class="meta">(optional)</span></label><input id="jSay" type="text" maxlength="80" placeholder="BWEH-nah SWEHR-teh"></div>
+        <div><label for="jMeans">Meaning</label><input id="jMeans" type="text" maxlength="80" placeholder="Good luck"></div>
+      </div>
+      <div class="row"><span class="meta" id="jHint"></span><button class="go" type="submit">Add to this jar</button></div>
+    </form>
+    <div class="row" id="seedRow" hidden><span id="seedText"></span><button class="go" type="button" id="seedBtn">Add starter set</button></div>
+    <label for="jarQ" class="meta" style="font-weight:400;margin-top:16px">Search this jar</label>
+    <input type="search" id="jarQ" placeholder="Filter">
     <ul class="flist" id="jar"></ul>
   </div>
 </div></section>
@@ -487,15 +513,46 @@ const STARTERS = [
   "Your stubbornness will be renamed determination by those who watch you succeed.",
   "Good things are cooking. Some of them are cookies.",
 ];
-const WORDS = [
-  ['你好','nǐ hǎo','hello'],['谢谢','xièxie','thank you'],['朋友','péngyou','friend'],['幸运','xìngyùn','lucky'],
-  ['快乐','kuàilè','happy'],['月亮','yuèliang','moon'],['茶','chá','tea'],['猫','māo','cat'],['书','shū','book'],
-  ['梦想','mèngxiǎng','dream'],['勇气','yǒngqì','courage'],['家','jiā','home'],['时间','shíjiān','time'],
-  ['水','shuǐ','water'],['山','shān','mountain'],['星星','xīngxing','star'],['微笑','wēixiào','smile'],
-  ['饺子','jiǎozi','dumpling'],['学习','xuéxí','to study'],['明天','míngtiān','tomorrow'],
+const GOLD_STARTERS = [
+  "A golden cookie only finds the people who were going to do something great anyway.",
+  "Luck is on your side today. Spend it on something brave.",
+  "The door you have been knocking on is about to open.",
+  "Someone will remember today because of you.",
+  "Your patience is about to pay off, with interest.",
+  "You found the rare one. The rest of the week will feel like this too.",
+  "An unexpected yes is on its way to you.",
+  "Big things start small. Yours has already started.",
+];
+const PHRASES = [
+  { lang: 'Spanish', text: 'Buena suerte', say: 'BWEH-nah SWEHR-teh', means: 'Good luck' },
+  { lang: 'French', text: 'Bonne chance', say: 'bun SHAHNSS', means: 'Good luck' },
+  { lang: 'Italian', text: 'In bocca al lupo', say: 'een BOH-kah ahl LOO-poh', means: 'Good luck (literally: into the wolf’s mouth)' },
+  { lang: 'German', text: 'Viel Glück', say: 'feel GLOOK', means: 'Lots of luck' },
+  { lang: 'Portuguese', text: 'Boa sorte', say: 'BOH-ah SOR-chee', means: 'Good luck' },
+  { lang: 'Japanese', text: '頑張って', say: 'gahn-BAHT-teh', means: 'Do your best' },
+  { lang: 'Korean', text: '화이팅', say: 'HWA-ee-ting', means: 'You can do it' },
+  { lang: 'Hindi', text: 'शुभकामनाएँ', say: 'shubh-kaam-NAA-yein', means: 'Best wishes' },
+  { lang: 'Bengali', text: 'শুভেচ্ছা', say: 'shoo-BHECH-chha', means: 'Best wishes' },
+  { lang: 'Russian', text: 'Удачи', say: 'oo-DAH-chee', means: 'Good luck' },
+  { lang: 'Greek', text: 'Καλή τύχη', say: 'kah-LEE TEE-hee', means: 'Good luck' },
+  { lang: 'Arabic', text: 'بالتوفيق', say: 'bit-taw-FEEQ', means: 'Good luck, success' },
+  { lang: 'Turkish', text: 'Kolay gelsin', say: 'koh-LIE gel-SEEN', means: 'May it come easy' },
+  { lang: 'Swahili', text: 'Hakuna matata', say: 'hah-KOO-nah mah-TAH-tah', means: 'No worries' },
+  { lang: 'Dutch', text: 'Veel succes', say: 'vayl suk-SESS', means: 'Lots of success' },
+  { lang: 'Tagalog', text: 'Ingat', say: 'EE-ngaht', means: 'Take care' },
+];
+const GOLD_PHRASES = [
+  { lang: 'Latin', text: 'Carpe diem', say: 'KAR-peh DEE-em', means: 'Seize the day' },
+  { lang: 'Japanese', text: '一期一会', say: 'ee-chee-GOH ee-chay', means: 'One time, one meeting: treasure every encounter' },
+  { lang: 'Zulu', text: 'Ubuntu', say: 'oo-BOON-too', means: 'I am because we are' },
+  { lang: 'Finnish', text: 'Sisu', say: 'SEE-soo', means: 'Inner strength that keeps going' },
+  { lang: 'Danish', text: 'Hygge', say: 'HOO-gah', means: 'Cozy, warm contentment' },
+  { lang: 'Hawaiian', text: 'Aloha', say: 'ah-LOH-hah', means: 'Love, hello and goodbye' },
+  { lang: 'Sanskrit', text: 'वसुधैव कुटुम्बकम्', say: 'va-su-DHAI-va ku-TUM-ba-kam', means: 'The world is one family' },
+  { lang: 'Irish', text: 'Sláinte', say: 'SLAWN-cha', means: 'Health (a toast)' },
 ];
 const GOLD = 1 / 15;
-const ZIG = '200,84 196,100 205,118 194,138 205,158 197,178 201,194';
+const ZIG = '228,30 223,44 233,64 225,82 227,96 219,118 229,140 217,162 227,184 215,204 220,218';
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -521,8 +578,6 @@ const normCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function luckyNums() { const s = new Set(); while (s.size < 6) s.add(1 + Math.floor(Math.random() * 49)); return [...s].sort((a, b) => a - b).join(' '); }
-const pickWord = () => Math.floor(Math.random() * WORDS.length);
-const wordAt = i => WORDS[i] || WORDS[0];
 const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 function fmtWhen(t) {
   const d = new Date(t);
@@ -598,7 +653,7 @@ renderSound();
   let s = 11; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   for (let i = 0; i < 90; i++) {
     const e = document.createElementNS(NS, 'ellipse');
-    e.setAttribute('cx', (40 + r() * 320).toFixed(1)); e.setAttribute('cy', (45 + r() * 160).toFixed(1));
+    e.setAttribute('cx', (50 + r() * 330).toFixed(1)); e.setAttribute('cy', (35 + r() * 200).toFixed(1));
     e.setAttribute('rx', (0.6 + r() * 1.8).toFixed(1)); e.setAttribute('ry', (0.5 + r() * 1.2).toFixed(1));
     e.setAttribute('opacity', (0.2 + r() * 0.5).toFixed(2)); g.append(e);
   }
@@ -638,8 +693,8 @@ const COOKIE_HTML = `<div class="cstage">
   <canvas class="fx" aria-hidden="true"></canvas>
   <button class="hit" type="button" aria-label="Crack open the fortune cookie"></button>
   <div class="slip" title="Turn it over"><div class="slip3d">
-    <div class="face front"><p class="ftext" aria-live="polite"></p><p class="lucky"><span>Lucky numbers</span><span class="nums"></span></p></div>
-    <div class="face back" aria-hidden="true"><span class="lc">Learn Chinese</span><span class="hz" lang="zh-Hans"></span><span class="py"></span><span class="en"></span></div>
+    <div class="face front"><p class="byline">CREATED BY A USER</p><p class="ftext" aria-live="polite"></p><p class="lucky"><span>Lucky numbers</span><span class="nums"></span></p></div>
+    <div class="face back" aria-hidden="true"><span class="lc"></span><span class="ph"></span><span class="say"></span><span class="means"></span></div>
   </div></div>
   <div class="countdown" aria-live="assertive"></div>
 </div>`;
@@ -661,7 +716,10 @@ class Cookie {
     this.state = 'opening';
     $('.ftext', this.el).textContent = f.text;
     $('.nums', this.el).textContent = f.lucky;
-    const [hz, py, en] = f.word; $('.hz', this.el).textContent = hz; $('.py', this.el).textContent = py; $('.en', this.el).textContent = en;
+    const bk = f.back || PHRASES[0];
+    $('.lc', this.el).textContent = 'Learn ' + bk.lang; $('.ph', this.el).textContent = bk.text;
+    $('.say', this.el).textContent = bk.say || ''; $('.means', this.el).textContent = bk.means || '';
+    this.el.classList.toggle('user', !!f.user);
     this.el.classList.remove('flipped'); this.el.classList.add('cracking');
     this.hit.disabled = true; this.hit.setAttribute('aria-label', 'Fortune cookie, opened');
     return new Promise(res => setTimeout(() => {
@@ -726,7 +784,6 @@ class Cookie {
 /* ---------- state ---------- */
 let F = null, A = null, db = null, auth = null;     // Firebase modules and handles, null in offline mode
 let user = null, profile = null, isAdmin = false;
-const jar = new Map(); let jarDocs = [], jarLoaded = false;
 const subs = {};
 const stopSubs = () => { for (const k of Object.keys(subs)) { try { subs[k](); } catch {} delete subs[k]; } };
 
@@ -742,29 +799,43 @@ function show(v) {
 for (const b of $$('[role=tab]')) b.addEventListener('click', () => { try { history.replaceState(null, '', '#' + b.dataset.v); } catch {} show(b.dataset.v); });
 addEventListener('hashchange', () => show(location.hash.slice(1)));
 
-/* ---------- the jar ---------- */
-function pool() {
-  if (F && !jarLoaded) return null;
-  if (jar.size) return [...jar].map(([id, text]) => ({ id, text }));
-  return STARTERS.map((text, i) => ({ id: 'classic-' + i, text }));
+/* ---------- the four jars ---------- */
+// Front = the fortune, back = a phrase in another language. Golden cookies draw from the golden jars.
+const JARS = {
+  fortunes:     { label: 'Front · Normal', kind: 'front', starters: () => STARTERS.map((text, i) => ({ id: 'classic-' + i, text })) },
+  fortunesGold: { label: 'Front · Golden', kind: 'front', starters: () => GOLD_STARTERS.map((text, i) => ({ id: 'gclassic-' + i, text })) },
+  phrases:      { label: 'Back · Normal', kind: 'back', starters: () => PHRASES.map((x, i) => ({ id: 'phrase-' + i, ...x })) },
+  phrasesGold:  { label: 'Back · Golden', kind: 'back', starters: () => GOLD_PHRASES.map((x, i) => ({ id: 'gphrase-' + i, ...x })) },
+};
+for (const j of Object.values(JARS)) { j.docs = []; j.loaded = false; }
+const validItem = (kind, x) => typeof x.text === 'string' && x.text && (kind === 'front' || typeof x.lang === 'string');
+function poolFor(name) {
+  const j = JARS[name];
+  if (F && !j.loaded) return name === 'fortunes' ? null : j.starters();
+  return j.docs.length ? j.docs.map(d => ({ id: d.id, ...d.data() })) : j.starters();
 }
-let bag = [], lastId = null;
-function drawFortune(p) {
+const bags = {};
+function draw(p, key) {
+  const b = bags[key] || (bags[key] = { bag: [], last: null });
   const ids = new Set(p.map(x => x.id));
-  bag = bag.filter(id => ids.has(id));
-  if (!bag.length) {
-    bag = shuffle([...ids]);
-    const n = bag.length - 1;
-    if (n > 0 && bag[n] === lastId) [bag[0], bag[n]] = [bag[n], bag[0]];
+  b.bag = b.bag.filter(id => ids.has(id));
+  if (!b.bag.length) {
+    b.bag = shuffle([...ids]);
+    const n = b.bag.length - 1;
+    if (n > 0 && b.bag[n] === b.last) [b.bag[0], b.bag[n]] = [b.bag[n], b.bag[0]];
   }
-  lastId = bag.pop();
-  return p.find(x => x.id === lastId);
+  b.last = b.bag.pop();
+  return p.find(x => x.id === b.last);
+}
+function makeFortune(gold) {
+  const fp = poolFor(gold ? 'fortunesGold' : 'fortunes'); if (!fp) return null;
+  const f = draw(fp, gold ? 'fg' : 'f'), bk = draw(poolFor(gold ? 'phrasesGold' : 'phrases'), gold ? 'bg' : 'b');
+  return { text: f.text, user: f.source === 'submitted', lucky: luckyNums(), back: { lang: bk.lang, text: bk.text, say: bk.say || '', means: bk.means || '' } };
 }
 function renderCount(note) {
   const el = $('#count');
   if (note) { el.textContent = note; return; }
-  if (F && !jarLoaded) { el.textContent = 'Opening the fortune jar…'; return; }
-  el.textContent = jar.size ? `${jar.size} fortune${jar.size === 1 ? '' : 's'} in the jar, shuffled every time.` : `${STARTERS.length} classic fortunes in the jar, shuffled every time.`;
+  el.textContent = F && !JARS.fortunes.loaded ? 'Opening the fortune jar…' : 'Open Hand-Crafted Fortunes, shuffled every time.';
 }
 
 /* ---------- history store ---------- */
@@ -821,13 +892,12 @@ solo.setGolden(soloGolden); $('#goldTag').hidden = !soloGolden;
 if ('share' in navigator) $('#aShare').hidden = false;
 async function crackSolo(c) {
   if (c.state !== 'whole') return;
-  const p = pool(), f = p && drawFortune(p);
-  const text = f ? f.text : 'The fortunes are still on their way. Try again in a moment.';
-  const lucky = luckyNums(), w = pickWord();
+  const fz = makeFortune(soloGolden);
+  const fortune = fz || { text: 'The fortunes are still on their way. Try again in a moment.', lucky: luckyNums(), back: PHRASES[0], user: false };
   $('#soloHint').textContent = '';
-  soloEntry = f ? hist.add({ text, lucky, word: w, golden: soloGolden, source: 'solo' }) : null;
+  soloEntry = fz ? hist.add({ text: fz.text, lucky: fz.lucky, back: fz.back, user: fz.user, golden: soloGolden, source: 'solo' }) : null;
   renderFavBtn($('#aFav'), soloEntry);
-  await c.crack({ text, lucky, word: wordAt(w) });
+  await c.crack(fortune);
   $('#soloHint').textContent = 'Tap the paper to turn it over.';
   $('#soloActs').hidden = false;
   $('#aAgain').focus({ preventScroll: true });
@@ -869,6 +939,8 @@ function fortuneItem(e, opts = {}) {
     e.lucky ? h('span', {}, 'Lucky ' + e.lucky) : null,
     e.golden ? h('span', { class: 'tag g' }, 'Golden') : null,
     e.source === 'group' ? h('span', { class: 'tag' }, 'Group') : null,
+    e.user ? h('span', { class: 'tag' }, 'By a user') : null,
+    e.back && e.back.lang ? h('span', {}, `${e.back.lang}: ${e.back.text}`) : null,
     opts.readOnly && e.fav ? h('span', { class: 'tag' }, 'Favorite') : null);
   const main = h('div', {}, h('p', { class: 'htext' }, e.text), meta);
   if (opts.readOnly) return h('li', {}, main);
@@ -901,7 +973,7 @@ function renderHistory() {
 /* ---------- submissions ---------- */
 function counter(ta, out) { const f = () => { out.textContent = `${ta.value.length} / 160`; }; ta.addEventListener('input', f); f(); }
 counter($('#subText'), $('#subLen'));
-counter($('#addText'), $('#addLen'));
+counter($('#jText'), $('#jLen'));
 $('#subForm').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = $('#subMsg'), text = clean($('#subText').value), name = clean($('#subName').value).slice(0, 40);
@@ -936,58 +1008,88 @@ function renderPending(s) {
     if (pendRows.has(k)) continue;
     const ta = h('textarea', { value: x.text, maxLength: 160, 'aria-label': 'Submitted fortune' });
     const ok = h('button', { class: 'go', type: 'button' }, 'Approve');
+    const gold = h('button', { class: 'go', type: 'button' }, 'Approve as golden');
     const no = h('button', { class: 'ghost', type: 'button' }, 'Reject');
     const when = x.at?.toDate ? fmtWhen(x.at.toDate().getTime()) : 'just now';
-    const el = h('div', { class: 'item' }, ta, h('div', { class: 'row' }, h('span', { class: 'meta' }, `${x.name ? 'From ' + x.name : 'No name given'} · ${when}`), h('span', {}, no, ' ', ok)));
-    ok.addEventListener('click', () => decide(k, ta.value, true, el));
-    no.addEventListener('click', () => decide(k, ta.value, false, el));
+    const el = h('div', { class: 'item' }, ta, h('div', { class: 'row' }, h('span', { class: 'meta' }, `${x.name ? 'From ' + x.name : 'No name given'} · ${when}`), h('span', { class: 'row left', style: 'margin:0' }, no, ok, gold)));
+    ok.addEventListener('click', () => decide(k, ta.value, 'fortunes', el));
+    gold.addEventListener('click', () => decide(k, ta.value, 'fortunesGold', el));
+    no.addEventListener('click', () => decide(k, ta.value, null, el));
     pendRows.set(k, el); box.append(el);
   }
   if (!pendRows.size) box.replaceChildren(h('p', { class: 'empty' }, 'Nothing waiting. New submissions show up here.'));
   const b = $('#pendN'); b.hidden = !pendRows.size; b.textContent = pendRows.size;
 }
-async function decide(id, text, approve, el) {
+async function decide(id, text, target, el) {
   text = clean(text);
-  if (approve && text.length < 3) { toast('That fortune is empty.'); return; }
+  if (target && text.length < 3) { toast('That fortune is empty.'); return; }
   for (const b of $$('button', el)) b.disabled = true;
   try {
     const b = F.writeBatch(db);
-    if (approve) b.set(F.doc(F.collection(db, 'fortunes')), { text, addedAt: F.serverTimestamp(), source: 'submitted' });
+    if (target) b.set(F.doc(F.collection(db, target)), { text, addedAt: F.serverTimestamp(), source: 'submitted' });
     b.delete(F.doc(db, 'submissions', id));
     await b.commit();
-    toast(approve ? 'Approved and added to the jar.' : 'Submission rejected.');
-  } catch { toast('Could not save that. Try again.'); for (const b of $$('button', el)) b.disabled = false; }
+    toast(target ? `Approved into ${JARS[target].label}.` : 'Submission rejected.');
+  } catch { toast('Could not save that. Check that the database rules include this jar.'); for (const b of $$('button', el)) b.disabled = false; }
 }
-$('#addForm').addEventListener('submit', async e => {
+let curJar = 'fortunes';
+for (const b of $$('#jarTabs button')) b.addEventListener('click', () => {
+  curJar = b.dataset.j; $('#jarQ').value = '';
+  for (const x of $$('#jarTabs button')) x.setAttribute('aria-pressed', x === b);
+  renderJar();
+});
+$('#jarForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const ta = $('#addText'), text = clean(ta.value);
-  if (text.length < 3) { toast('Write a fortune first.'); return; }
-  try { await F.addDoc(F.collection(db, 'fortunes'), { text, addedAt: F.serverTimestamp(), source: 'owner' }); ta.value = ''; ta.dispatchEvent(new Event('input')); toast('Added to the jar.'); }
-  catch { toast('Could not add that. Try again.'); }
+  const j = JARS[curJar]; let data;
+  if (j.kind === 'front') {
+    const text = clean($('#jText').value);
+    if (text.length < 3) { toast('Write a fortune first.'); return; }
+    data = { text, source: 'owner' };
+  } else {
+    const lang = clean($('#jLang').value), text = clean($('#jPhrase').value), say = clean($('#jSay').value), means = clean($('#jMeans').value);
+    if (!lang || !text || !means) { toast('Fill in the language, the phrase and its meaning.'); return; }
+    data = { lang, text, say, means };
+  }
+  try {
+    await F.addDoc(F.collection(db, curJar), { ...data, addedAt: F.serverTimestamp() });
+    for (const id of ['#jText', '#jLang', '#jPhrase', '#jSay', '#jMeans']) $(id).value = '';
+    $('#jText').dispatchEvent(new Event('input'));
+    toast(`Added to ${j.label}.`);
+  } catch { toast('Could not add that. Check that the database rules include this jar.'); }
 });
 $('#seedBtn').addEventListener('click', async () => {
-  $('#seedBtn').disabled = true;
-  try { const b = F.writeBatch(db); for (const text of STARTERS) b.set(F.doc(F.collection(db, 'fortunes')), { text, addedAt: F.serverTimestamp(), source: 'classic' }); await b.commit(); toast('Added the classic fortunes.'); }
-  catch { toast('Could not add them. Try again.'); }
+  const name = curJar, j = JARS[name]; $('#seedBtn').disabled = true;
+  try {
+    const b = F.writeBatch(db);
+    for (const it of j.starters()) { const { id, ...d } = it; b.set(F.doc(F.collection(db, name)), { ...d, addedAt: F.serverTimestamp(), ...(j.kind === 'front' ? { source: 'classic' } : {}) }); }
+    await b.commit(); toast(`Added the starter set to ${j.label}.`);
+  } catch { toast('Could not add them. Check that the database rules include this jar.'); }
   finally { $('#seedBtn').disabled = false; }
 });
 function renderJar() {
   if (!isAdmin) return;
+  for (const b of $$('#jarTabs button')) $('.jn', b).textContent = JARS[b.dataset.j].docs.length;
+  const j = JARS[curJar], back = j.kind === 'back';
+  $('#frontFields').hidden = back; $('#backFields').hidden = !back;
+  $('#jHint').textContent = back ? 'Shown on the back of the slip as “Learn [language]”.' : '';
+  $('#seedRow').hidden = !(j.loaded && !j.docs.length);
+  $('#seedText').textContent = `This jar is empty, so cookies use ${j.starters().length} built-in ${back ? 'phrases' : 'fortunes'}. Copy them in so you can edit them?`;
   const q = clean($('#jarQ').value).toLowerCase();
-  $('#jarN').textContent = jarDocs.length;
-  $('#seedRow').hidden = !(jarLoaded && !jarDocs.length);
-  const list = jarDocs.filter(d => !q || d.data().text.toLowerCase().includes(q));
+  const list = j.docs.filter(d => { const x = d.data(); return !q || [x.text, x.lang, x.say, x.means].join(' ').toLowerCase().includes(q); });
   $('#jar').replaceChildren(...list.map(d => {
     const x = d.data();
     const del = h('button', { class: 'ghost', type: 'button' }, 'Remove');
     del.addEventListener('click', async () => {
       del.disabled = true;
-      try { await F.deleteDoc(F.doc(db, 'fortunes', d.id)); toast('Fortune removed.', () => F.setDoc(F.doc(db, 'fortunes', d.id), { ...x }).catch(() => toast('Could not restore it.'))); }
+      try { await F.deleteDoc(F.doc(db, curJar, d.id)); const name = curJar; toast('Removed.', () => F.setDoc(F.doc(db, name, d.id), { ...x }).catch(() => toast('Could not restore it.'))); }
       catch { del.disabled = false; toast('Could not remove that.'); }
     });
-    return h('li', {}, h('span', {}, x.text), del);
+    const body = back
+      ? h('span', {}, h('b', {}, x.lang + ': '), x.text, h('small', {}, [x.say, x.means].filter(Boolean).join(' · ')))
+      : h('span', {}, x.text, x.source === 'submitted' ? h('small', {}, 'Created by a user') : null);
+    return h('li', {}, body, del);
   }));
-  if (!list.length && jarDocs.length) $('#jar').append(h('li', {}, h('span', { class: 'empty' }, 'No matches.')));
+  if (!list.length && j.docs.length) $('#jar').append(h('li', {}, h('span', { class: 'empty' }, 'No matches.')));
 }
 $('#jarQ').addEventListener('input', renderJar);
 
@@ -1259,20 +1361,23 @@ async function runCountdown(me, round) {
   $('#groupCookie').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   for (const n of [3, 2, 1]) { gcookie.count(n); sound.play('tick'); await sleep(reduce ? 300 : 820); }
   gcookie.count('');
-  const w = Number.isInteger(me.word) ? me.word : 0;
-  group.entry = hist.add({ text: me.fortune, lucky: me.lucky || '', word: w, golden: !!me.golden, source: 'group' });
+  const back = me.back && me.back.lang ? me.back : PHRASES[0];
+  group.entry = hist.add({ text: me.fortune, lucky: me.lucky || '', back, user: !!me.user, golden: !!me.golden, source: 'group' });
   renderFavBtn($('#gFav'), group.entry);
-  await gcookie.crack({ text: me.fortune, lucky: me.lucky || '', word: wordAt(w) });
+  await gcookie.crack({ text: me.fortune, lucky: me.lucky || '', back, user: !!me.user });
   group.counting = false; group.revealed = round; $('#gActs').hidden = false;
   renderGroup();
 }
 async function startRound() {
   const s = group.session; if (!s || s.host !== user.uid || group.counting) return;
-  const p = pool(); if (!p) { toast('The fortunes are still loading.'); return; }
+  if (!poolFor('fortunes')) { toast('The fortunes are still loading.'); return; }
   const btn = $('#gStart'); btn.disabled = true;
   try {
-    const round = (s.round || 0) + 1, order = shuffle(p), b = F.writeBatch(db);
-    [...group.members.keys()].forEach((id, i) => b.update(F.doc(db, 'sessions', group.code, 'members', id), { round, fortune: order[i % order.length].text, lucky: luckyNums(), word: pickWord(), golden: Math.random() < GOLD }));
+    const round = (s.round || 0) + 1, b = F.writeBatch(db);
+    for (const id of group.members.keys()) {
+      const golden = Math.random() < GOLD, fz = makeFortune(golden);
+      b.update(F.doc(db, 'sessions', group.code, 'members', id), { round, fortune: fz.text, user: fz.user, lucky: fz.lucky, back: fz.back, golden });
+    }
     b.update(F.doc(db, 'sessions', group.code), { status: 'round', round, startedAt: Date.now() });
     await b.commit();
   } catch { toast('Could not start the round. Try again.'); }
@@ -1319,7 +1424,7 @@ function renderGroup() {
   const res = r ? members.filter(([, m]) => m.round === r && m.fortune) : [];
   $('#gResTitle').hidden = !res.length;
   $('#gResults').replaceChildren(...res.map(([id, m], i) => {
-    const li = h('li', { class: id === user.uid ? 'me' : '' }, h('div', { class: 'who' }, avatar(id, m.name), h('span', {}, m.name || 'Someone'), m.golden ? h('span', { class: 'tag g' }, 'Golden') : null), h('p', {}, m.fortune), h('div', { class: 'ln' }, 'LUCKY ' + (m.lucky || '')));
+    const li = h('li', { class: [id === user.uid ? 'me' : '', m.user ? 'user' : ''].join(' ').trim() }, h('div', { class: 'who' }, avatar(id, m.name), h('span', {}, m.name || 'Someone'), m.golden ? h('span', { class: 'tag g' }, 'Golden') : null), m.user ? h('div', { class: 'by' }, 'CREATED BY A USER') : null, h('p', {}, m.fortune), h('div', { class: 'ln' }, 'LUCKY ' + (m.lucky || '')));
     li.style.animationDelay = (i * 90) + 'ms'; return li;
   }));
 }
@@ -1363,12 +1468,15 @@ const configured = !/^PASTE/.test(CONFIG.apiKey) && !/^PASTE/.test(CONFIG.appId)
   }
   if (!F) { renderCount(); hist.start(null); renderAccount(); renderSocialGates(); $('#footNote').textContent = 'Offline preview: fortunes are saved in this browser only.'; return; }
   renderCount();
-  const t = setTimeout(() => { if (!jarLoaded) renderCount('Can’t reach the fortune jar yet. It will keep trying.'); }, 10000);
-  F.onSnapshot(F.query(F.collection(db, 'fortunes'), F.orderBy('addedAt', 'desc')), s => {
-    jarDocs = s.docs.filter(d => typeof d.data().text === 'string');
-    jar.clear(); for (const d of jarDocs) jar.set(d.id, d.data().text);
-    jarLoaded = true; clearTimeout(t); renderCount(); renderJar();
-  }, () => { jarLoaded = true; clearTimeout(t); renderCount('The shared jar is unavailable right now, so these are classic fortunes.'); });
+  const t = setTimeout(() => { if (!JARS.fortunes.loaded) renderCount('Can’t reach the fortune jar yet. It will keep trying.'); }, 10000);
+  for (const name of Object.keys(JARS)) {
+    const j = JARS[name];
+    F.onSnapshot(F.query(F.collection(db, name), F.orderBy('addedAt', 'desc')), s => {
+      j.docs = s.docs.filter(d => validItem(j.kind, d.data())); j.loaded = true;
+      if (name === 'fortunes') { clearTimeout(t); renderCount(); }
+      renderJar();
+    }, () => { j.docs = []; j.loaded = true; if (name === 'fortunes') { clearTimeout(t); renderCount(); } renderJar(); });
+  }
   A.onAuthStateChanged(auth, async u => {
     if (!u) { try { await A.signInAnonymously(auth); return; } catch { /* guest accounts off: Google sign-in only */ } }
     setUser(u || null);
