@@ -420,6 +420,7 @@ code{overflow-wrap:anywhere;background:rgba(127,90,60,.15);padding:2px 6px;borde
     <label for="subName" style="margin-top:14px">Your name <span class="meta">(optional, only the reviewer sees it)</span></label>
     <input type="text" id="subName" maxlength="40" autocomplete="nickname">
     <div class="row"><button class="go" type="submit" id="subBtn">Send for review</button></div>
+    <p class="meta" style="margin:10px 0 0">By sending, you confirm you wrote this fortune and that it isn’t hurtful, hateful or about a real person.</p>
     <p class="msg" id="subMsg" role="status"></p>
   </form>
 </div></section>
@@ -463,6 +464,7 @@ code{overflow-wrap:anywhere;background:rgba(127,90,60,.15);padding:2px 6px;borde
 footer{position:relative;z-index:1;background:var(--bar);color:var(--soft);font-size:14px}
 footer .wrap{padding-block:14px}
 footer p{margin:0}
+footer .legal{margin-top:6px;font-size:13px;opacity:.85;max-width:95ch}
 dialog{border:0;border-radius:20px;padding:0;max-width:min(460px,calc(100% - 32px));background:var(--card);color:var(--cink);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 dialog::backdrop{background:rgba(20,0,3,.55)}
 .dlg{padding:24px}
@@ -471,7 +473,8 @@ dialog::backdrop{background:rgba(20,0,3,.55)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;background:#1c0507;color:#fff6ec;padding:10px 12px 10px 18px;border-radius:999px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgb(0 0 0/.35);max-width:calc(100% - 32px)}
 #toast button{background:var(--gold);color:#3a1a00;min-height:36px;padding:0 14px}
 </style>
-<footer><div class="wrap"><p id="footNote">Fortunes are shared by visitors and reviewed before they appear.</p></div></footer>
+<footer><div class="wrap"><p id="footNote">Fortunes are shared by visitors and reviewed before they appear.</p>
+<p class="legal">Fortune Fright is for entertainment only. Fortunes are not advice or predictions. Some are written by visitors and do not reflect the views of the site’s creators. The creators are not responsible for content submitted by users, for the actions of users, or for anything that happens as a result of using this site. Use it at your own risk.</p></div></footer>
 
 <dialog id="acct"><div class="dlg">
   <h3 id="acctTitle">Your account</h3>
