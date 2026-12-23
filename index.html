@@ -1045,7 +1045,7 @@ $('#jarForm').addEventListener('submit', async e => {
   const j = JARS[curJar]; let data;
   if (j.kind === 'front') {
     const text = clean($('#jText').value);
-    if (text.length < 3) { toast('Write a fortune first.'); return; }
+    if (!text) { toast('Write a fortune first.'); return; }
     data = { text, source: 'owner' };
   } else {
     const lang = clean($('#jLang').value), text = clean($('#jPhrase').value), say = clean($('#jSay').value), means = clean($('#jMeans').value);
@@ -1057,7 +1057,7 @@ $('#jarForm').addEventListener('submit', async e => {
     for (const id of ['#jText', '#jLang', '#jPhrase', '#jSay', '#jMeans']) $(id).value = '';
     $('#jText').dispatchEvent(new Event('input'));
     toast(`Added to ${j.label}.`);
-  } catch { toast('Could not add that. Check that the database rules include this jar.'); }
+  } catch (err) { toast(err?.code === 'permission-denied' ? `Firebase refused: the database rules don't allow writing to ${j.label} (${curJar}).` : `Could not add that (${err?.code || 'error'}).`); }
 });
 $('#seedBtn').addEventListener('click', async () => {
   const name = curJar, j = JARS[name]; $('#seedBtn').disabled = true;
@@ -1065,7 +1065,7 @@ $('#seedBtn').addEventListener('click', async () => {
     const b = F.writeBatch(db);
     for (const it of j.starters()) { const { id, ...d } = it; b.set(F.doc(F.collection(db, name)), { ...d, addedAt: F.serverTimestamp(), ...(j.kind === 'front' ? { source: 'classic' } : {}) }); }
     await b.commit(); toast(`Added the starter set to ${j.label}.`);
-  } catch { toast('Could not add them. Check that the database rules include this jar.'); }
+  } catch (err) { toast(err?.code === 'permission-denied' ? `Firebase refused: the database rules don't allow writing to ${j.label} (${name}).` : `Could not add them (${err?.code || 'error'}).`); }
   finally { $('#seedBtn').disabled = false; }
 });
 function renderJar() {
